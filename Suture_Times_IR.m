@@ -3,12 +3,12 @@ clear; clc;
 base_path    = '/home/acatalano/Desktop/Intuitive/BehavioraldVRKData/IR_SaveData';
 out_path     = '/home/acatalano/Desktop/Intuitive/DataStructures/NeedlePassageTimes_IR.mat';
 
-subjects     = {'IR10'};%'IR02','IR04','IR05','IR06','IR07','IR08','IR09','IR10','IR11','IR12','IR13','IR14','IR16','IR17', ...
+subjects     = {'IR14'};%'IR02','IR04','IR05','IR06','IR07','IR08','IR09','IR10','IR11','IR12','IR13','IR14','IR16','IR17', ...
    % 'IR18','IR19','IR21','IR22','IR23','IR24','IR25'
 
 NUM_SUBJECTS  = length(subjects);
-NUM_SCENARIOS = 6;
-NUM_TRIALS    = 10;
+NUM_SCENARIOS = 3;
+NUM_TRIALS    = 1;
 NUM_SUTURES   = 4;
 
 tip_offset_local = [0.00661780871450901, 0.0069734565913677216, 0.0];

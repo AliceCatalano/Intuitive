@@ -1,0 +1,33 @@
+IR IR02: m_grasp   1.0904  m_exit/move   1.1824  ratio  0.922 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 1.0904, NaN mismatches 0
+IR IR04: m_grasp   1.7748  m_exit/move   1.8110  ratio  0.980 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 1.7748, NaN mismatches 0
+IR IR05: m_grasp   1.6200  m_exit/move   1.7572  ratio  0.922 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 1.6200, NaN mismatches 0
+IR IR06: m_grasp   0.7184  m_exit/move   0.7422  ratio  0.968 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 0.7184, NaN mismatches 0
+IR IR07: m_grasp   1.5155  m_exit/move   1.5153  ratio  1.000 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 1.5155, NaN mismatches 0
+IR IR08: m_grasp   2.0602  m_exit/move   2.1293  ratio  0.968 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 2.0602, NaN mismatches 0
+IR IR09: m_grasp   3.2509  m_exit/move   3.5206  ratio  0.923 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 3.2509, NaN mismatches 0
+IR IR10: m_grasp   2.0901  m_exit/move   2.4445  ratio  0.855 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 2.0901, NaN mismatches 0
+IR IR11: m_grasp   1.2875  m_exit/move   1.2913  ratio  0.997 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 1.2875, NaN mismatches 0
+IR IR12: m_grasp   2.0552  m_exit/move   2.2139  ratio  0.928 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 2.0552, NaN mismatches 0
+IR IR13: m_grasp   1.6584  m_exit/move   1.4144  ratio  1.173 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.5e-07, m recovered from saved file 1.6584, NaN mismatches 0
+IR IR14: m_grasp   0.8527  m_exit/move   0.8753  ratio  0.974 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 0.8527, NaN mismatches 0
+IR IR16: m_grasp   1.2068  m_exit/move   1.2791  ratio  0.943 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 1.2068, NaN mismatches 0
+IR IR17: m_grasp   0.9121  m_exit/move   0.8870  ratio  1.028 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 0.9121, NaN mismatches 0
+IR IR18: m_grasp   1.3268  m_exit/move   1.2614  ratio  1.052 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.2e-07, m recovered from saved file 1.3268, NaN mismatches 0
+IR IR19: m_grasp   1.1748  m_exit/move   1.2432  ratio  0.945 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 1.1748, NaN mismatches 0
+IR IR21: m_grasp   2.5416  m_exit/move   2.8125  ratio  0.904 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.1e-07, m recovered from saved file 2.5416, NaN mismatches 0
+IR IR22: m_grasp   1.9077  m_exit/move   2.0814  ratio  0.917 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 1.9077, NaN mismatches 0
+IR IR23: m_grasp   0.4776  m_exit/move   0.4910  ratio  0.973 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.5e-07, m recovered from saved file 0.4776, NaN mismatches 0
+IR IR24: m_grasp   1.8202  m_exit/move   1.9253  ratio  0.945 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 1.8202, NaN mismatches 0
+IR IR25: m_grasp   4.3738  m_exit/move   4.2578  ratio  1.027 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.6e-07, m recovered from saved file 4.3738, NaN mismatches 0
+IE IE01: m_grasp   1.4140  m_exit/move   1.3938  ratio  1.014 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 1.4140, NaN mismatches 0
+IE IE02: m_grasp   2.2423  m_exit/move   2.3142  ratio  0.969 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 2.2423, NaN mismatches 0
+IE IE03: m_grasp   0.6174  m_exit/move   0.6161  ratio  1.002 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 0.6174, NaN mismatches 0
+IE IE04: m_grasp   0.5727  m_exit/move   0.5604  ratio  1.022 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.6e-07, m recovered from saved file 0.5727, NaN mismatches 0
+IE IE05: m_grasp   0.9578  m_exit/move   0.9883  ratio  0.969 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.9e-07, m recovered from saved file 0.9578, NaN mismatches 0
+IE IE07: m_grasp   0.9549  m_exit/move   0.9523  ratio  1.003 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.3e-07, m recovered from saved file 0.9549, NaN mismatches 0
+IE IE08: m_grasp   1.1500  m_exit/move   1.1185  ratio  1.028 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.5e-07, m recovered from saved file 1.1500, NaN mismatches 0
+IE IE09: m_grasp   1.9576  m_exit/move   2.0275  ratio  0.966 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.2e-07, m recovered from saved file 1.9576, NaN mismatches 0
+IE IE10: m_grasp   1.4166  m_exit/move   1.5466  ratio  0.916 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.2e-07, m recovered from saved file 1.4166, NaN mismatches 0
+IE IE11: m_grasp   1.7446  m_exit/move   1.5235  ratio  1.145 | rebuild: 100.00% of values within 0.1%, 99.9th pct diff 5.4e-07, m recovered from saved file 1.7446, NaN mismatches 0
+IR: ratio mean 0.969  median 0.968  range 0.855-1.173  (>1 in 5 of 21)
+IE: ratio mean 1.003  median 1.002  range 0.916-1.145  (>1 in 6 of 10)

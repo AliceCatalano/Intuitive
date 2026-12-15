@@ -1,0 +1,39 @@
+/home/acatalano/Desktop/Intuitive/checks/check2_freq.py:4: DeprecationWarning: 
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  import fooof
+--- actual frequency axes (cfg.pad = nextpow2)
+grasp saved TFR, epoch -0.8..1.496     575 samples -> pad 1024, grid 0.244 Hz, 77 freqs, max |actual-nominal| 0.121 Hz, bins {'Theta': 7, 'Alpha': 15, 'Beta': 20}, first [1.953 2.441 2.93  3.418 3.906]
+exit epoch -0.7..0.7                   350 samples -> pad  512, grid 0.488 Hz, 77 freqs, max |actual-nominal| 0.242 Hz, bins {'Theta': 8, 'Alpha': 13, 'Beta': 21}, first [1.953 2.441 2.93  3.418 3.906]
+movement epoch -4.7..0.7              1350 samples -> pad 2048, grid 0.122 Hz, 77 freqs, max |actual-nominal| 0.061 Hz, bins {'Theta': 8, 'Alpha': 14, 'Beta': 20}, first [1.953 2.441 3.052 3.54  4.028]
+nominal foi bins (movement-window scripts): {'Theta': 8, 'Alpha': 14, 'Beta': 21}
+
+--- response of the 0.2 s Hann window (50 samples, symmetric)
+-3 dB full width 7.4 Hz, first zero at +/-9.9 Hz, equivalent noise bandwidth 7.7 Hz, 1/T = 5.0 Hz
+response to a pure oscillation: band mean of the analysis bins, relative to the strongest band (grid of the grasp TFR)
+   6 Hz  Theta 1.00  Alpha 0.30  Beta 0.00
+  10 Hz  Theta 0.60  Alpha 1.00  Beta 0.04
+  12 Hz  Theta 0.21  Alpha 1.00  Beta 0.13
+  20 Hz  Theta 0.00  Alpha 0.07  Beta 1.00
+share of each analysis band's power coming from each true range (assumed input spectrum 1-45 Hz):
+  input 1/f^0: Theta <- <4  23%  4-8  49%  8-15  28%  15-25   0%  >25   0%
+  input 1/f^0: Alpha <- <4   2%  4-8  16%  8-15  66%  15-25  17%  >25   0%
+  input 1/f^0: Beta  <- <4   0%  4-8   0%  8-15  10%  15-25  77%  >25  13%
+  input 1/f^1: Theta <- <4  46%  4-8  40%  8-15  14%  15-25   0%  >25   0%
+  input 1/f^1: Alpha <- <4   6%  4-8  25%  8-15  59%  15-25  10%  >25   0%
+  input 1/f^1: Beta  <- <4   0%  4-8   0%  8-15  15%  15-25  75%  >25   9%
+  input 1/f^1.5: Theta <- <4  60%  4-8  32%  8-15   8%  15-25   0%  >25   0%
+  input 1/f^1.5: Alpha <- <4  11%  4-8  29%  8-15  52%  15-25   7%  >25   0%
+  input 1/f^1.5: Beta  <- <4   0%  4-8   0%  8-15  18%  15-25  74%  >25   8%
+
+--- FOOOF refit of the saved Welch spectra of claude_ThetaAperiodic.m (fooof 1.1.1, same settings)
+Welch: 2 s Hann (equivalent noise bandwidth 0.75 Hz), 0.5 Hz grid; points inside FIT_RANGE 3-35 below 8 Hz: 10 | inside theta 4-8: 8
+IR: 618 repetitions, median R2 0.941
+   Motor  : theta peak (centre 4-8 Hz) found in 218 of 618 repetitions (35%); per person: median 24%, range 0-79%
+   Frontal: theta peak (centre 4-8 Hz) found in 350 of 618 repetitions (57%); per person: median 56%, range 4-100%
+   theta peak width: median 1.44 Hz, 7% wider than the 4 Hz theta band
+IE: 165 repetitions, median R2 0.945
+   Motor  : theta peak (centre 4-8 Hz) found in 56 of 165 repetitions (34%); per person: median 28%, range 5-79%
+   Frontal: theta peak (centre 4-8 Hz) found in 95 of 165 repetitions (58%); per person: median 57%, range 12-95%
+   theta peak width: median 1.47 Hz, 2% wider than the 4 Hz theta band

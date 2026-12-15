@@ -11,7 +11,7 @@ ft_defaults;
 addpath '/home/acatalano/Matlab/eeglab_current/eeglab2026.0.0';
 eeglab;
 
-subjects = {'IR02','IR05', 'IR06', 'IR07', 'IR08', 'IR09', 'IR10', 'IR11', 'IR12', 'IR13', 'IR14', 'IR16', 'IR17', 'IR18', 'IR19', 'IR21', 'IR22', 'IR23', 'IR24', 'IR25'};
+subjects = {'IR02','IR04','IR05', 'IR06', 'IR07', 'IR08', 'IR09', 'IR10', 'IR11', 'IR12', 'IR13', 'IR14', 'IR16', 'IR17', 'IR18', 'IR19', 'IR21', 'IR22', 'IR23', 'IR24', 'IR25'};
 base_path = '/home/acatalano/Desktop/Intuitive/IR_Task/ERDS_avgref';
 
 EEG_reference = pop_loadset('filename', 'IR06_EO_downS_filt.set','filepath', '/home/acatalano/Desktop/Intuitive/');

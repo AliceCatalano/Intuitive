@@ -1,0 +1,295 @@
+[Warning: Name is nonexistent or not a directory:
+/home/acatalano/Desktop/Virtues_Data] 
+-------------------------------------------------------------------------------------------
+FieldTrip is developed by members and collaborators of the Donders Institute for Brain,
+Cognition and Behaviour at Radboud University, Nijmegen, the Netherlands.
+
+                          --------------------------
+                        /                            \
+                     ------------------------------------
+                    /                                    \
+          -------------------------------------------------
+         /                            /\/\/\/\/\ 
+         ---------------------------------------------------
+                  |        F  i  e  l  d  T  r  i  p       |
+                  ------------------------------------------
+                   \                                      /
+                     ------------------------------------
+                          \            /
+                            ----------
+
+Please cite the FieldTrip reference paper when you have used FieldTrip in your study.
+Robert Oostenveld, Pascal Fries, Eric Maris, and Jan-Mathijs Schoffelen. FieldTrip: Open
+Source Software for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological Data.
+Computational Intelligence and Neuroscience, vol. 2011, Article ID 156869, 9 pages, 2011.
+doi:10.1155/2011/156869.
+-------------------------------------------------------------------------------------------
+[Warning: colordef will be removed in a future release.] 
+eeglab: options file is ~/eeg_options.m
+Retrieving plugin versions from server...
+Retrieving download statistics...
+EEGLAB: adding "EEG-BIDS" v? (see >> help eegplugin_eegbids) - new version 10.5 available
+EEGLAB: adding "ICLabel" v? (see >> help eegplugin_iclabel) - new version 1.7 available (critical bug fix)
+EEGLAB: adding "bva-io" v1.75 (see >> help eegplugin_bva_io)
+EEGLAB: adding "clean_rawdata" v? (see >> help eegplugin_clean_rawdata) - new version 2.12 available
+EEGLAB: adding "dipfit" v? (see >> help eegplugin_dipfit) - new version 5.6 available
+EEGLAB: adding "firfilt" v? (see >> help eegplugin_firfilt) - new version 2.8 available
+pop_loadset(): loading file /home/acatalano/Desktop/Intuitive/IR06_EO_downS_filt.set ...
+  IR02  m grasp 1.0904 | m shared 1.1824 | ratio 0.922
+  IR04  m grasp 1.7748 | m shared 1.8110 | ratio 0.980
+  IR05  m grasp 1.6200 | m shared 1.7572 | ratio 0.922
+  IR06  m grasp 0.7184 | m shared 0.7422 | ratio 0.968
+  IR07  m grasp 1.5155 | m shared 1.5153 | ratio 1.000
+  IR08  m grasp 2.0602 | m shared 2.1293 | ratio 0.968
+  IR09  m grasp 3.2509 | m shared 3.5206 | ratio 0.923
+  IR10  m grasp 2.0901 | m shared 2.4445 | ratio 0.855
+  IR11  m grasp 1.2875 | m shared 1.2913 | ratio 0.997
+  IR12  m grasp 2.0552 | m shared 2.2139 | ratio 0.928
+  IR13  m grasp 1.6584 | m shared 1.4144 | ratio 1.173
+  IR14  m grasp 0.8527 | m shared 0.8753 | ratio 0.974
+  IR16  m grasp 1.2068 | m shared 1.2791 | ratio 0.943
+  IR17  m grasp 0.9121 | m shared 0.8870 | ratio 1.028
+  IR18  m grasp 1.3268 | m shared 1.2614 | ratio 1.052
+  IR19  m grasp 1.1748 | m shared 1.2432 | ratio 0.945
+  IR21  m grasp 2.5416 | m shared 2.8125 | ratio 0.904
+  IR22  m grasp 1.9077 | m shared 2.0814 | ratio 0.917
+  IR23  m grasp 0.4776 | m shared 0.4910 | ratio 0.973
+  IR24  m grasp 1.8202 | m shared 1.9253 | ratio 0.945
+  IR25  m grasp 4.3738 | m shared 4.2578 | ratio 1.027
+Residents in the test: 21 of 21 (IR02, IR04, IR05, IR06, IR07, IR08, IR09, IR10, IR11, IR12, IR13, IR14, IR16, IR17, IR18, IR19, IR21, IR22, IR23, IR24, IR25)
+  IR02   43 points used
+  IR04   63 points used
+  IR05   45 points used
+  IR06   67 points used
+  IR07   37 points used
+  IR08   45 points used
+  IR09   44 points used
+  IR10   20 points used
+  IR11   67 points used
+  IR12   48 points used
+  IR13   70 points used
+  IR14   41 points used
+  IR16   67 points used
+  IR17   37 points used
+  IR18   56 points used
+  IR19   41 points used
+  IR21   72 points used
+  IR22   52 points used
+  IR23   62 points used
+  IR24   41 points used
+  IR25   30 points used
+using electrodes specified in the data
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 32 MB
+the call to "ft_selectdata" took 0 seconds and required the additional allocation of an estimated 4 MB
+using specified neighbours for the channels
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 1 MB
+using "ft_statistics_montecarlo" for the statistical testing
+using "ft_statfun_depsamplesT" for the single-sample statistics
+constructing randomized design
+total number of measurements     = 42
+total number of variables        = 2
+number of independent variables  = 1
+number of unit variables         = 1
+number of within-cell variables  = 0
+number of control variables      = 0
+using a permutation resampling approach
+repeated measurement in variable 1 over 21 levels
+number of repeated measurements in each level is 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+the maximum number of unique permutations is 2097152
+generated 1000 random permutations
+computing a parametric threshold for clustering
+computing statistic
+estimated time per randomization is 0.01 seconds
+computing statistic 1000 from 1000
+[Warning: adding
+/home/acatalano/Documents/MATLAB/fieldtrip-20250106/external/spm12 toolbox to
+your MATLAB path] 
+[Warning: Function full has the same name as a MATLAB built-in. We suggest you
+rename the function to avoid a potential name conflict.] 
+found 1 positive clusters in observed data
+found 0 negative clusters in observed data
+computing clusters for the thresholded test statistic computed from the randomized design
+computing clusters in randomization 1000 from 1000
+using a cluster-based method for multiple comparison correction
+the returned probabilities and the thresholded mask are corrected for multiple comparisons
+the call to "ft_freqstatistics" took 1 seconds and required the additional allocation of an estimated 43 MB
+Movement vs Grasp | Theta: 13 significant channels, smallest cluster p = 0.008
+using electrodes specified in the data
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 2 MB
+the call to "ft_selectdata" took 0 seconds and required the additional allocation of an estimated 1 MB
+using specified neighbours for the channels
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+using "ft_statistics_montecarlo" for the statistical testing
+using "ft_statfun_depsamplesT" for the single-sample statistics
+constructing randomized design
+total number of measurements     = 42
+total number of variables        = 2
+number of independent variables  = 1
+number of unit variables         = 1
+number of within-cell variables  = 0
+number of control variables      = 0
+using a permutation resampling approach
+repeated measurement in variable 1 over 21 levels
+number of repeated measurements in each level is 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+the maximum number of unique permutations is 2097152
+generated 1000 random permutations
+computing a parametric threshold for clustering
+computing statistic
+estimated time per randomization is 0.00 seconds
+computing statistic 1000 from 1000
+found 1 positive clusters in observed data
+found 0 negative clusters in observed data
+computing clusters for the thresholded test statistic computed from the randomized design
+computing clusters in randomization 1000 from 1000
+using a cluster-based method for multiple comparison correction
+the returned probabilities and the thresholded mask are corrected for multiple comparisons
+the call to "ft_freqstatistics" took 0 seconds and required the additional allocation of an estimated 18 MB
+Movement vs Grasp | Alpha: 9 significant channels, smallest cluster p = 0.026
+using electrodes specified in the data
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+the call to "ft_selectdata" took 0 seconds and required the additional allocation of an estimated 1 MB
+using specified neighbours for the channels
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+using "ft_statistics_montecarlo" for the statistical testing
+using "ft_statfun_depsamplesT" for the single-sample statistics
+constructing randomized design
+total number of measurements     = 42
+total number of variables        = 2
+number of independent variables  = 1
+number of unit variables         = 1
+number of within-cell variables  = 0
+number of control variables      = 0
+using a permutation resampling approach
+repeated measurement in variable 1 over 21 levels
+number of repeated measurements in each level is 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+the maximum number of unique permutations is 2097152
+generated 1000 random permutations
+computing a parametric threshold for clustering
+computing statistic
+estimated time per randomization is 0.00 seconds
+computing statistic 1000 from 1000
+found 1 positive clusters in observed data
+found 0 negative clusters in observed data
+computing clusters for the thresholded test statistic computed from the randomized design
+computing clusters in randomization 1000 from 1000
+using a cluster-based method for multiple comparison correction
+the returned probabilities and the thresholded mask are corrected for multiple comparisons
+the call to "ft_freqstatistics" took 0 seconds and required the additional allocation of an estimated 3 MB
+Movement vs Grasp | Beta : 22 significant channels, smallest cluster p = 0.010
+using electrodes specified in the data
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+the call to "ft_selectdata" took 0 seconds and required the additional allocation of an estimated 0 MB
+using specified neighbours for the channels
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+using "ft_statistics_montecarlo" for the statistical testing
+using "ft_statfun_depsamplesT" for the single-sample statistics
+constructing randomized design
+total number of measurements     = 42
+total number of variables        = 2
+number of independent variables  = 1
+number of unit variables         = 1
+number of within-cell variables  = 0
+number of control variables      = 0
+using a permutation resampling approach
+repeated measurement in variable 1 over 21 levels
+number of repeated measurements in each level is 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+the maximum number of unique permutations is 2097152
+generated 1000 random permutations
+computing a parametric threshold for clustering
+computing statistic
+estimated time per randomization is 0.00 seconds
+computing statistic 1000 from 1000
+found 0 positive clusters in observed data
+found 1 negative clusters in observed data
+computing clusters for the thresholded test statistic computed from the randomized design
+computing clusters in randomization 1000 from 1000
+using a cluster-based method for multiple comparison correction
+the returned probabilities and the thresholded mask are corrected for multiple comparisons
+the call to "ft_freqstatistics" took 0 seconds and required the additional allocation of an estimated 0 MB
+Movement vs Exit | Theta: 13 significant channels, smallest cluster p = 0.006
+using electrodes specified in the data
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+the call to "ft_selectdata" took 0 seconds and required the additional allocation of an estimated 1 MB
+using specified neighbours for the channels
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+using "ft_statistics_montecarlo" for the statistical testing
+using "ft_statfun_depsamplesT" for the single-sample statistics
+constructing randomized design
+total number of measurements     = 42
+total number of variables        = 2
+number of independent variables  = 1
+number of unit variables         = 1
+number of within-cell variables  = 0
+number of control variables      = 0
+using a permutation resampling approach
+repeated measurement in variable 1 over 21 levels
+number of repeated measurements in each level is 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+the maximum number of unique permutations is 2097152
+generated 1000 random permutations
+computing a parametric threshold for clustering
+computing statistic
+estimated time per randomization is 0.01 seconds
+computing statistic 1000 from 1000
+found 0 positive clusters in observed data
+found 0 negative clusters in observed data
+[Warning: no clusters were found in the observed data] 
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/private/clusterstat.m' at line 253
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/ft_statistics_montecarlo.m' at line 364
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/ft_freqstatistics.m' at line 194
+
+using a cluster-based method for multiple comparison correction
+the returned probabilities and the thresholded mask are corrected for multiple comparisons
+the call to "ft_freqstatistics" took 0 seconds and required the additional allocation of an estimated 4 MB
+Movement vs Exit | Alpha: no cluster formed
+using electrodes specified in the data
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+the call to "ft_selectdata" took 0 seconds and required the additional allocation of an estimated 0 MB
+using specified neighbours for the channels
+there are on average 8.3 neighbours per channel
+the call to "ft_prepare_neighbours" took 0 seconds and required the additional allocation of an estimated 0 MB
+using "ft_statistics_montecarlo" for the statistical testing
+using "ft_statfun_depsamplesT" for the single-sample statistics
+constructing randomized design
+total number of measurements     = 42
+total number of variables        = 2
+number of independent variables  = 1
+number of unit variables         = 1
+number of within-cell variables  = 0
+number of control variables      = 0
+using a permutation resampling approach
+repeated measurement in variable 1 over 21 levels
+number of repeated measurements in each level is 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+the maximum number of unique permutations is 2097152
+generated 1000 random permutations
+computing a parametric threshold for clustering
+computing statistic
+estimated time per randomization is 0.00 seconds
+computing statistic 1000 from 1000
+found 1 positive clusters in observed data
+found 0 negative clusters in observed data
+computing clusters for the thresholded test statistic computed from the randomized design
+computing clusters in randomization 1000 from 1000
+[Warning: The p-value confidence interval of positive cluster #1 includes 0.050
+- consider increasing the number of permutations!] 
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/ft_statistics_montecarlo.m' at line 435
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/ft_freqstatistics.m' at line 194
+
+using a cluster-based method for multiple comparison correction
+the returned probabilities and the thresholded mask are corrected for multiple comparisons
+the call to "ft_freqstatistics" took 0 seconds and required the additional allocation of an estimated 1 MB
+Movement vs Exit | Beta : 3 significant channels, smallest cluster p = 0.048
+[Warning: MATLAB has disabled some advanced graphics rendering features by
+switching to software OpenGL. For more information, click <a
+href="matlab:opengl('problems')">here</a>.] 
+Figure saved in /home/acatalano/Desktop/Intuitive/checks_matlab/figs/

@@ -1,0 +1,56 @@
+[Warning: Name is nonexistent or not a directory:
+/home/acatalano/Desktop/Virtues_Data] 
+-------------------------------------------------------------------------------------------
+FieldTrip is developed by members and collaborators of the Donders Institute for Brain,
+Cognition and Behaviour at Radboud University, Nijmegen, the Netherlands.
+
+                          --------------------------
+                        /                            \
+                     ------------------------------------
+                    /                                    \
+          -------------------------------------------------
+         /                            /\/\/\/\/\ 
+         ---------------------------------------------------
+                  |        F  i  e  l  d  T  r  i  p       |
+                  ------------------------------------------
+                   \                                      /
+                     ------------------------------------
+                          \            /
+                            ----------
+
+Please cite the FieldTrip reference paper when you have used FieldTrip in your study.
+Robert Oostenveld, Pascal Fries, Eric Maris, and Jan-Mathijs Schoffelen. FieldTrip: Open
+Source Software for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological Data.
+Computational Intelligence and Neuroscience, vol. 2011, Article ID 156869, 9 pages, 2011.
+doi:10.1155/2011/156869.
+-------------------------------------------------------------------------------------------
+[Warning: MATLAB has disabled some advanced graphics rendering features by
+switching to software OpenGL. For more information, click <a
+href="matlab:opengl('problems')">here</a>.] 
+-3 dB width 7.39 Hz, noise bandwidth 7.65 Hz
+the input is raw data with 441 channels and 2 trials
+[Warning: the data does not contain sampleinfo] 
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/utilities/private/fixsampleinfo.m' at line 110
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/utilities/ft_datatype_raw.m' at line 167
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/utilities/ft_checkdata.m' at line 280
+ In '/home/acatalano/Documents/MATLAB/fieldtrip-20250106/ft_freqanalysis.m' at line 243
+
+[Warning: reconstructing sampleinfo by assuming that the trials are consecutive
+segments of a continuous recording] 
+the call to "ft_selectdata" took 0 seconds and required the additional allocation of an estimated 2 MB
+processing trials
+[Warning: output time-bins are different from input time-bins] 
+trial 1, frequency 2 (2.44 Hz), 1 taperstrial 1, frequency 27 (14.89 Hz), 1 taperstrial 1, frequency 61 (31.98 Hz), 1 tapers[Warning: output time-bins are different from input time-bins] 
+trial 2, frequency 1 (1.95 Hz), 1 taperstrial 2, frequency 29 (16.11 Hz), 1 taperstrial 2, frequency 53 (28.08 Hz), 1 taperstrial 2, frequency 77 (40.04 Hz), 1 tapers
+the call to "ft_freqanalysis" took 1 seconds and required the additional allocation of an estimated 84 MB
+              below4       f4_8      f8_15      f15_25      above25  
+             ________    ________    ______    ________    __________
+
+    Theta      46.173      39.818    13.973    0.035642    0.00031443
+    Alpha      5.9404      24.664    58.929      10.462     0.0039052
+    Beta     0.027416    0.097998    15.085      75.256        9.5337
+
+IR roi 1: theta peak in 218 of 618 (35%)
+IR roi 2: theta peak in 350 of 618 (57%)
+IE roi 1: theta peak in 56 of 165 (34%)
+IE roi 2: theta peak in 95 of 165 (58%)

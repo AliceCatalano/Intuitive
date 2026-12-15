@@ -1,0 +1,37 @@
+
+===================== IR =====================
+GE in saved .mat equals raw exit - grasp: True
+--- check 4
+used points 1051: nominal gap grasp window -> movement window: min 0.044 s, median 3.81 s, gap < 0.2 s: 21 points
+movement window ends exactly where the exit window starts (gap 0 s, by definition, all points)
+[successful] points with grasp and exit times 1273: GE<5 (grasp window would overlap movement) 181; GE<4.5 (grasp event inside movement window) 115; GE<1 (grasp and exit windows overlap) 0; GE<=0 0
+[all reps] points with grasp and exit times 2616: GE<5 (grasp window would overlap movement) 348; GE<4.5 (grasp event inside movement window) 223; GE<1 (grasp and exit windows overlap) 0; GE<=0 0
+--- check 5
+from raw event matrices: 1273 points with both times; of these GE>=5: 1092, GE<5: 181
+with all three spectra (valid): 1224; used (valid, GE>=5): 1051; dropped too short among valid: 173
+lost for missing window although times exist: GE>=5 41, GE<5 8; valid without times 0
+per subject used: {'IR02': 43, 'IR04': 63, 'IR05': 45, 'IR06': 67, 'IR07': 37, 'IR08': 45, 'IR09': 44, 'IR10': 20, 'IR11': 67, 'IR12': 48, 'IR13': 70, 'IR14': 41, 'IR16': 67, 'IR17': 37, 'IR18': 57, 'IR19': 43, 'IR21': 72, 'IR22': 52, 'IR23': 62, 'IR24': 41, 'IR25': 30}
+CSV: 21 residents, same set as the data: True; 126 cells, NR 19, successful reps per cell {3: 107}, out of range/duplicated [], symbols {'†': 1, '‡': 1, '§': 1, '*': 4}
+NR cells with any used point: 0
+non-NR cells with no used point: []
+--- check 6: ROI modulation, script rule (dB per point, then mean) vs ratio of mean powers (mean power per scene, then dB)
+  logs : 48 tests | vs grasp positive cells 24/24, range 0.23..0.88 dB | vs exit range -0.05..0.54 dB | Holm<.05: ['Frontal alpha Sc4 vs grasp 0.65dB p=0.022', 'Motor alpha Sc5 vs grasp 0.55dB p=0.037', 'Motor alpha Sc6 vs grasp 0.57dB p=0.034']
+  ratio: 48 tests | vs grasp positive cells 24/24, range 0.02..0.81 dB | vs exit range -0.21..0.46 dB | Holm<.05: []
+  max |difference| between the two rules in any cell mean: 0.28 dB
+
+===================== IE =====================
+GE in saved .mat equals raw exit - grasp: True
+--- check 4
+used points 532: nominal gap grasp window -> movement window: min 0.025 s, median 3.21 s, gap < 0.2 s: 17 points
+movement window ends exactly where the exit window starts (gap 0 s, by definition, all points)
+[all] points with grasp and exit times 776: GE<5 (grasp window would overlap movement) 208; GE<4.5 (grasp event inside movement window) 154; GE<1 (grasp and exit windows overlap) 0; GE<=0 0
+[all reps] points with grasp and exit times 776: GE<5 (grasp window would overlap movement) 208; GE<4.5 (grasp event inside movement window) 154; GE<1 (grasp and exit windows overlap) 0; GE<=0 0
+--- check 5
+from raw event matrices: 776 points with both times; of these GE>=5: 568, GE<5: 208
+with all three spectra (valid): 730; used (valid, GE>=5): 532; dropped too short among valid: 198
+lost for missing window although times exist: GE>=5 36, GE<5 10; valid without times 0
+per subject used: {'IE01': 48, 'IE02': 71, 'IE03': 65, 'IE04': 47, 'IE05': 72, 'IE07': 37, 'IE08': 34, 'IE09': 61, 'IE10': 44, 'IE11': 53}
+--- check 6: ROI modulation, script rule (dB per point, then mean) vs ratio of mean powers (mean power per scene, then dB)
+  logs : 24 tests | vs grasp positive cells 12/12, range 0.17..0.46 dB | vs exit range 0.15..0.58 dB | Holm<.05: ['Frontal beta all20 vs exit 0.42dB p=0.047']
+  ratio: 24 tests | vs grasp positive cells 12/12, range 0.07..0.43 dB | vs exit range 0.07..0.48 dB | Holm<.05: ['Frontal beta all20 vs exit 0.37dB p=0.047']
+  max |difference| between the two rules in any cell mean: 0.23 dB

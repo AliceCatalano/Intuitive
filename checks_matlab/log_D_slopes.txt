@@ -1,0 +1,14 @@
+[Warning: Name is nonexistent or not a directory:
+/home/acatalano/Desktop/Virtues_Data] 
+rows: 616 repetitions
+[Warning: MATLAB has disabled some advanced graphics rendering features by
+switching to software OpenGL. For more information, click <a
+href="matlab:opengl('problems')">here</a>.] 
+Motor alpha vs grasp: mean -0.011 SEM 0.022 | n+ 12 n- 9 | outside +-0.5: 0
+Motor alpha vs exit: mean +0.003 SEM 0.021 | n+ 13 n- 8 | outside +-0.5: 0
+Motor beta vs grasp: mean +0.007 SEM 0.018 | n+ 13 n- 8 | outside +-0.5: 0
+Motor beta vs exit: mean -0.003 SEM 0.013 | n+ 11 n- 10 | outside +-0.5: 0
+Frontal alpha vs grasp: mean -0.021 SEM 0.021 | n+ 11 n- 10 | outside +-0.5: 0
+Frontal alpha vs exit: mean -0.004 SEM 0.022 | n+ 9 n- 12 | outside +-0.5: 0
+Frontal beta vs grasp: mean +0.019 SEM 0.031 | n+ 13 n- 8 | outside +-0.5: 0
+Frontal beta vs exit: mean +0.005 SEM 0.017 | n+ 10 n- 11 | outside +-0.5: 0

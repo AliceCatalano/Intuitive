@@ -1,0 +1,27 @@
+rows: 616 repetitions from 21 residents (deck: 616 from 21)
+calibration: from a single normal (n = 21) AIC picks 2 components in 16% of cases (equal variances), 16% (free variances)
+Motor   Alpha vs grasp: mean -0.011 SD 0.100 n+ 12 n- 9, |slope|>1.96 SE: +0 -1 | Q=20.6 df=20 p=0.419 I2=3%
+        equal var: AIC1 -34.3 AIC2 -30.6 (BIC -32.3/-26.4) -> 1 comp; 2-comp means [ 0.024 -0.14 ] sizes [17, 4]
+        free  var: AIC1 -34.3 AIC2 -32.0 (BIC -32.3/-26.7) -> 1 comp; 2-comp means [ 0.02  -0.167] sizes [17, 4]
+Motor   Alpha vs exit : mean +0.003 SD 0.096 n+ 13 n- 8, |slope|>1.96 SE: +0 -1 | Q=28.7 df=20 p=0.093 I2=30%
+        equal var: AIC1 -35.7 AIC2 -33.4 (BIC -33.7/-29.2) -> 1 comp; 2-comp means [-0.103  0.052] sizes [6, 15]
+        free  var: AIC1 -35.7 AIC2 -35.7 (BIC -33.7/-30.4) -> 1 comp; 2-comp means [ 0.057 -0.03 ] sizes [10, 11]
+Motor   Beta  vs grasp: mean +0.007 SD 0.083 n+ 13 n- 8, |slope|>1.96 SE: +1 -2 | Q=39.8 df=20 p=0.005 I2=50%
+        equal var: AIC1 -42.0 AIC2 -38.3 (BIC -39.9/-34.1) -> 1 comp; 2-comp means [-0.099  0.033] sizes [3, 18]
+        free  var: AIC1 -42.0 AIC2 -38.9 (BIC -39.9/-33.7) -> 1 comp; 2-comp means [-0.136  0.027] sizes [3, 18]
+Motor   Beta  vs exit : mean -0.003 SD 0.058 n+ 11 n- 10, |slope|>1.96 SE: +1 -1 | Q=19.8 df=20 p=0.468 I2=0%
+        equal var: AIC1 -56.9 AIC2 -54.9 (BIC -54.8/-50.7) -> 1 comp; 2-comp means [-0.01   0.149] sizes [20, 1]
+        free  var: AIC1 -56.9 AIC2 -55.5 (BIC -54.8/-50.3) -> 1 comp; 2-comp means [-0.01   0.153] sizes [20, 1]
+Frontal Alpha vs grasp: mean -0.021 SD 0.094 n+ 11 n- 10, |slope|>1.96 SE: +1 -1 | Q=24.0 df=20 p=0.244 I2=17%
+        equal var: AIC1 -36.6 AIC2 -36.9 (BIC -34.6/-32.7) -> 2 comp; 2-comp means [-0.156  0.022] sizes [5, 16]
+        free  var: AIC1 -36.6 AIC2 -38.1 (BIC -34.6/-32.9) -> 2 comp; 2-comp means [-0.162  0.021] sizes [5, 16]
+Frontal Alpha vs exit : mean -0.004 SD 0.099 n+ 9 n- 12, |slope|>1.96 SE: +0 -0 | Q=17.3 df=20 p=0.632 I2=0%
+        equal var: AIC1 -34.7 AIC2 -37.2 (BIC -32.6/-33.0) -> 2 comp; 2-comp means [-0.028  0.224] sizes [19, 2]
+        free  var: AIC1 -34.7 AIC2 -36.8 (BIC -32.6/-31.5) -> 2 comp; 2-comp means [-0.028  0.228] sizes [19, 2]
+Frontal Beta  vs grasp: mean +0.019 SD 0.144 n+ 13 n- 8, |slope|>1.96 SE: +2 -2 | Q=40.2 df=20 p=0.005 I2=50%
+        equal var: AIC1 -18.8 AIC2 -22.1 (BIC -16.7/-17.9) -> 2 comp; 2-comp means [-0.004  0.471] sizes [20, 1]
+        free  var: AIC1 -18.8 AIC2 -22.6 (BIC -16.7/-17.4) -> 2 comp; 2-comp means [-0.004  0.472] sizes [20, 1]
+Frontal Beta  vs exit : mean +0.005 SD 0.076 n+ 10 n- 11, |slope|>1.96 SE: +0 -0 | Q=16.7 df=20 p=0.673 I2=0%
+        equal var: AIC1 -45.8 AIC2 -43.1 (BIC -43.7/-38.9) -> 1 comp; 2-comp means [-0.029  0.09 ] sizes [15, 6]
+        free  var: AIC1 -45.8 AIC2 -41.1 (BIC -43.7/-35.9) -> 1 comp; 2-comp means [-0.029  0.09 ] sizes [15, 6]
+pooled over the 8 outcomes: expected number of |z|>1.96 slopes by chance = 8.4 of 168

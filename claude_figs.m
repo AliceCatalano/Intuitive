@@ -15,157 +15,60 @@ F=load([D 'Task_FOOOF_Residents_avgref.mat']);
 % ORIGINAL: C=load([D 'Task_ClusterFirstLast_Residents.mat']);
 C=load([D 'Task_ClusterFirstLast_Residents_avgref.mat']);      % Clusterstatistic.(grasp|exit).(Theta|Alpha|Beta|Gamma)
 
-rn=E2.roi_names; cE=[0.15 0.35 0.7]; cR=[0.85 0.4 0.1];
+[E2, ~] = claude_drop_outliers(E2, 'experts T2');   [R, ~] = claude_drop_outliers(R, 'residents', R.subjects);   % > 3 SD from the group mean, same rule everywhere
+rn=E2.roi_names;   rn2={'Motor','Frontal'};   % 2 ROIs now: Motor (left+right joined), Frontal. The stored FOOOF/spectra files still have 4 (MotorLeft, MotorRight, Visual, Frontal): Motor = mean of 1 and 2, Visual dropped
+cE=[0.15 0.35 0.7]; cR=[0.85 0.4 0.1];
 NS=6;NR=10;NP=4;
 mk=@() figure('Visible','on','Position',[50 50 1400 700],'Color','w');
 sv=@(f,n) print(f,[OUT n],'-dpng','-r110');
 
-%% Fig 1: group comparison ERD / ERS / Mod (beta, alpha), motor+frontal ROIs
-f=mk(); 
-met={'ERD','ERS','Mod'}; rois=[1 2 3 4]; bnm={'Beta','Alpha'};
-for b=1:2
-    for m=1:3
-      subplot(2,3,(b-1)*3+m); hold on;
-      for k=1:numel(rois)
-        r =rois(k);
-        e =mean( squeeze( E2.([met{m} '_all'])(b,r,:,:)), 2, 'omitnan'); 
-        s =mean( squeeze(R.([met{m} '_all'])(b,r,:,:)), 2, 'omitnan');
-        bar(k-0.18,mean(e,'omitnan'), 0.33,'FaceColor',cE,'FaceAlpha',0.6); 
-        bar(k+0.18,mean(s,'omitnan'), 0.33, 'FaceColor', cR, 'FaceAlpha', 0.6);
-        scatter(k-0.18+0.05*randn(size(e)), e, 14, cE, 'filled'); 
-        scatter(k+0.18+0.05*randn(size(s)), s, 14, cR, 'filled');
-      end
-      xticks(1:4); xticklabels(rn(rois)); title(sprintf('%s | %s', bnm{b}, met{m})); grid on; yline(0, 'k-');
-      if b==1&&m==1,  legend({'Experts', 'Residents'}, 'Location', 'southeast'); end
-    end 
-end
-sgtitle('ERD,  ERS,  modulation per ROI: bars = group mean of subject means');
-sv(f,  'fig1_groups.png');
+% (Fig 1, Fig 1b and Fig 2b were removed: they put experts and residents on the same axes / bars. The two groups perform
+%  different tasks, so they are not compared directly. Fig 2 below keeps every group on its own panels.)
 
-%% Fig 1b: same as Fig 1, but residents ONLY on the 3 successful repetitions of each scenario
-% (ERD_ERS_Modulation_IR_Last3.mat: [band x ROI x subject x scenario], mean over the 3 repetitions x 4 points)
-% Each resident = mean over the scenarios for which he/she has a value. Experts: all repetitions (as Fig 1).
-% ORIGINAL: L3 = load([D 'ERD_ERS_Modulation_IR_Last3.mat']);
-L3 = load([D 'ERD_ERS_Modulation_IR_Last3_avgref.mat']);
-f=mk();
-for b=1:2
-    for m=1:3
-      subplot(2,3,(b-1)*3+m); hold on;
-      for k=1:numel(rois)
-        r =rois(k);
-        e =mean( squeeze( E2.([met{m} '_all'])(b,r,:,:)), 2, 'omitnan');
-        s =mean( squeeze( L3.([met{m} '_last3'])(b,r,:,:)), 2, 'omitnan');   % [subj x scenario] -> subj
-        bar(k-0.18,mean(e,'omitnan'), 0.33,'FaceColor',cE,'FaceAlpha',0.6);
-        bar(k+0.18,mean(s,'omitnan'), 0.33, 'FaceColor', cR, 'FaceAlpha', 0.6);
-        scatter(k-0.18+0.05*randn(size(e)), e, 14, cE, 'filled');
-        scatter(k+0.18+0.05*randn(size(s)), s, 14, cR, 'filled');
-      end
-      xticks(1:4); xticklabels(rn(rois)); title(sprintf('%s | %s', bnm{b}, met{m})); grid on; yline(0, 'k-');
-      if b==1&&m==1,  legend({'Experts (all repetitions)', 'Residents (3 successful)'}, 'Location', 'southeast'); end
-    end
-end
-sgtitle('ERD,  ERS,  modulation per ROI: experts = all repetitions, residents = 3 successful repetitions only (bars = group mean of subject means)');
-sv(f,  'fig1b_groups_last3.png');
-
-%% Fig 2: ERS beta/Mod beta left motor: experts across 20 repetitions; residents across scenarios and points
+%% Fig 2: ERS beta / modulation beta, Motor ROI (left and right joined). Every group on its OWN panels (no direct expert-vs-resident overlay)
+%   columns: 1 experts Task 2 per repetition | 2 residents per scenario | 3 experts Task 1 per scenario
+%            4 residents per suture point            (rows: ERS, modulation). The experts' per-suture-point panel was removed.
 f = mk();
-ee = squeeze(E2.ERS_all(1, 1, :, :)); 
+ee = squeeze(E2.ERS_all(1, 1, :, :));
 em = squeeze(E2.Mod_all(1, 1, :, :));
-ex = @(A) squeeze(mean(reshape(A, 10,  4,  20), 2, 'omitnan')); % subj x rep
-
-subplot(2, 3, 1); 
-errorbar(1:20, mean(ex(ee), 1, 'omitnan'), std(ex(ee), 0, 1, 'omitnan') / sqrt(10), '-o', 'Color', cE, 'LineWidth', 1.4); 
-title('Experts: ERS beta, left motor, per repetition'); 
-xlabel('Repetition'); ylabel('ERS'); grid on;
-
-subplot(2,3,4); 
-errorbar(1:20, mean(ex(em), 1, 'omitnan'), std(ex(em), 0, 1, 'omitnan')/sqrt(10), '-o', 'Color', cE, 'LineWidth', 1.4); 
-title('Experts: modulation beta,   left motor'); 
-xlabel('Repetition'); ylabel('Modulation'); grid on;
-
-rs = squeeze(R.ERS_all(1, 1, :, :)); 
+ex = @(A) squeeze(mean(reshape(A, 10,  4,  20), 2, 'omitnan')); % experts T2: subj x rep
+rs = squeeze(R.ERS_all(1, 1, :, :));
 rm = squeeze(R.Mod_all(1, 1, :, :));
-sc = @(A) squeeze(mean(mean(reshape(A, 21, 4, 10, 6), 2, 'omitnan'), 3, 'omitnan')); % subj x scenario
-pt = @(A) squeeze(mean(mean(reshape(A, 21, 4, 10, 6), 3, 'omitnan'), 4, 'omitnan')); % subj x point
+sc = @(A) squeeze(mean(mean(reshape(A, 21, 4, 10, 6), 2, 'omitnan'), 3, 'omitnan')); % residents: subj x scenario
+pt = @(A) squeeze(mean(mean(reshape(A, 21, 4, 10, 6), 3, 'omitnan'), 4, 'omitnan')); % residents: subj x point
 sem = @(A) std(A, 0, 1, 'omitnan')./sqrt(sum(~isnan(A), 1));
-
 % Experts TASK 1 (6 scenarios done once, 4 points each = 24 slots; slot = (scenario-1)*4 + point)
 T1 = load('/home/acatalano/Desktop/Intuitive/IE_Task/IE_sixRep_behav/EEG/ERD_ERS_Modulation_Task1_ROI_bands.mat');
-t1 = @(A) squeeze(mean(reshape(A, 10, 4, 6), 2, 'omitnan'));   % subj x scenario
+t1 = @(A) squeeze(mean(reshape(A, 10, 4, 6), 2, 'omitnan'));   % experts T1: subj x scenario
+[T1, ~] = claude_drop_outliers(T1, 'experts T1');
 t1s = squeeze(T1.ERS_all(1, 1, :, :));  t1m = squeeze(T1.Mod_all(1, 1, :, :));
-
-subplot(2, 3, 2); hold on;
-errorbar(1:6, mean(sc(rs), 1, 'omitnan'), sem(sc(rs)), '-o', 'Color', cR, 'LineWidth', 1.4);
-errorbar(1:6, mean(t1(t1s), 1, 'omitnan'), sem(t1(t1s)), '--s', 'Color', cE, 'LineWidth', 1.4);
-title('ERS beta, left motor, per scenario'); xlabel('Scenario');xticks([1:6]); grid on;
-legend({'Residents (all reps)', 'Experts, Task 1 (6 scenarios, once)'}, 'Location', 'best');
-
-subplot(2, 3, 5); hold on;
-errorbar(1:6,  mean(sc(rm), 1, 'omitnan'), sem(sc(rm)), '-o', 'Color', cR, 'LineWidth', 1.4);
-errorbar(1:6, mean(t1(t1m), 1, 'omitnan'), sem(t1(t1m)), '--s', 'Color', cE, 'LineWidth', 1.4);
-title('Modulation beta, left motor, per scenario'); xlabel('Scenario'); xticks([1:6]); grid on;
-
-pe = @(A) squeeze(mean(mean(reshape(A, 10, 4, 20), 3, 'omitnan'), 1, 'omitnan'));
-
-subplot(2, 3, 3); hold on; 
-errorbar(1:4, mean(pt(rs), 1, 'omitnan'), sem(pt(rs)), '-o', 'Color', cR, 'LineWidth', 1.4); 
-plot(1:4, pe(ee), '--s', 'Color', cE, 'LineWidth', 1.4); 
-title('ERS beta,  left motor,  per suture point'); 
-xlabel('Suture point'); xticks([1:4]);legend({'Residents', 'Experts'}, 'Location', 'best'); grid on;
-
-subplot(2, 3, 6); hold on; 
-errorbar(1:4, mean(pt(rm), 1, 'omitnan'), sem(pt(rm)), '-o', 'Color', cR, 'LineWidth', 1.4); 
-plot(1:4, pe(em), '--s', 'Color', cE,'LineWidth',1.4); 
-title('Modulation beta, left motor, per suture point'); xlabel('Suture point'); xticks([1:4]);grid on;
-sgtitle('Learning and within-suture behaviour (mean +- SEM over subjects; experts dashed in the point panels)');
+rowLab = {'ERS', 'Modulation'};
+for m = 1:2
+    if m == 1, dE2 = ee; dR = rs; dT1 = t1s; else, dE2 = em; dR = rm; dT1 = t1m; end
+    k0 = (m-1)*4;
+    subplot(2, 4, k0+1); errorbar(1:20, mean(ex(dE2), 1, 'omitnan'), sem(ex(dE2)), '-o', 'Color', cE, 'LineWidth', 1.4);
+    title(sprintf('Experts T2: %s beta, Motor, per repetition', rowLab{m}), 'FontSize', 8); xlabel('Repetition'); ylabel(rowLab{m}); grid on;
+    subplot(2, 4, k0+2); errorbar(1:6, mean(sc(dR), 1, 'omitnan'), sem(sc(dR)), '-o', 'Color', cR, 'LineWidth', 1.4);
+    title(sprintf('Residents: %s beta, per scenario', rowLab{m}), 'FontSize', 8); xlabel('Scenario'); xticks(1:6); grid on;
+    subplot(2, 4, k0+3); errorbar(1:6, mean(t1(dT1), 1, 'omitnan'), sem(t1(dT1)), '-s', 'Color', cE, 'LineWidth', 1.4);
+    title(sprintf('Experts T1: %s beta, per scenario', rowLab{m}), 'FontSize', 8); xlabel('Scenario'); xticks(1:6); grid on;
+    subplot(2, 4, k0+4); errorbar(1:4, mean(pt(dR), 1, 'omitnan'), sem(pt(dR)), '-o', 'Color', cR, 'LineWidth', 1.4);
+    title(sprintf('Residents: %s beta, per suture point', rowLab{m}), 'FontSize', 8); xlabel('Suture point'); xticks(1:4); grid on;
+end
+sgtitle('Learning and within-suture behaviour, Motor ROI (left+right joined), beta (mean +- SEM over subjects; every group on its own panels)');
+claude_same_ylim(f);   % one y range for every panel of the figure
 sv(f,'fig2_learning.png');
 
-%% Fig 2b: MODULATION per scenario, ALL ROIs, beta and alpha: residents vs experts Task 1 (6 scenarios once)
-% mean +- SEM over subjects of the per-scenario value (4 suture points averaged); n below the title.
-f = mk(); bn2 = {'Beta','Alpha'};
-for b = 1:2
-  for r = 1:4
-    subplot(2, 4, (b-1)*4 + r); hold on;
-    rM  = squeeze(R.Mod_all(b, r, :, :));                      % resident subj x 240
-    rS  = squeeze(mean(mean(reshape(rM, 21, 4, 10, 6), 2, 'omitnan'), 3, 'omitnan'));   % subj x scenario
-    eS  = squeeze(mean(reshape(squeeze(T1.Mod_all(b, r, :, :)), 10, 4, 6), 2, 'omitnan')); % subj x scenario
-    errorbar(1:6, mean(rS, 1, 'omitnan'), sem(rS), '-o', 'Color', cR, 'LineWidth', 1.4);
-    errorbar(1:6, mean(eS, 1, 'omitnan'), sem(eS), '--s', 'Color', cE, 'LineWidth', 1.4);
-    xlim([0.5 6.5]); xticks(1:6); xlabel('Scenario'); ylabel('Modulation'); grid on;
-    title(sprintf('%s | %s\nn per scenario: residents %d-%d, experts %d-%d', bn2{b}, rn{r}, ...
-        min(sum(~isnan(rS),1)), max(sum(~isnan(rS),1)), min(sum(~isnan(eS),1)), max(sum(~isnan(eS),1))), 'FontSize', 9);
-    if b==1 && r==1, legend({'Residents (all reps)', 'Experts, Task 1'}, 'Location', 'best'); end
-  end
-end
-sgtitle('Modulation per scenario, all ROIs: residents vs experts Task 1 (each expert did the 6 scenarios once); mean +- SEM over subjects');
-sv(f,'fig2b_modulation_scenarios_Task1.png');
-
-
-%% Fig 3: resident mean spectra successful vs not, Grasp and Exit
-f = mk(); gc = {[0.1 0.5 0.2],[0.8 0.2 0.2]}; freq=F.freq;
-[pp,rr,ss]=ndgrid(1:NP,1:NR,1:NS); slotSc=ss(:)'; slotRp=rr(:)';
-succ=nan(21,240); for s=1:21, for k=1:240, succ(s,k)=F.Success(s,slotSc(k),slotRp(k)); end,end
-SP={F.Spec_grasp,F.Spec_exit}; el={'Grasp','Exit'};
-for e=1:2, for r=1:4
-  subplot(2,4,(e-1)*4+r); hold on;
-  for g=1:2
-    sm=nan(21,numel(freq));
-    for s=1:21, sel=succ(s,:)==(g==1); sp=squeeze(SP{e}(s,r,sel,:)); if ~isempty(sp)&&any(~isnan(sp(:))), sm(s,:)=mean(log10(sp),1,'omitnan'); end, end
-    mu=mean(sm,1,'omitnan'); se=std(sm,0,1,'omitnan')./sqrt(sum(~isnan(sm(:,1))));
-    fill([freq fliplr(freq)],[mu+se fliplr(mu-se)],gc{g},'FaceAlpha',0.2,'EdgeColor','none','HandleVisibility','off'); plot(freq,mu,'Color',gc{g},'LineWidth',1.6);
-  end
-  xlim([4 35]); grid on; title(sprintf('%s | %s',el{e},rn{r})); xlabel('Hz'); ylabel('log10 power');
-  if r==1&&e==1, legend({'Successful (PS>=75)','Not successful'},'Location','southwest'); end
-end,end
-sgtitle('Residents: mean spectrum, successful vs not successful repetitions (shading = SEM over subjects)');
-sv(f,'fig3_spectra.png'); close(f);
+% (Fig 3, successful vs not successful spectra, was removed: not enough statistical power)
+el={'Grasp','Exit'};
 
 %% Fig 4: dominant / alpha / beta peak frequency distribution, residents
 f=mk(); 
 for e=1:2, FD={F.FOOOF_grasp,F.FOOOF_exit}; 
-  for r=1:4
-    subplot(2,4,(e-1)*4+r); v=squeeze(FD{e}.dom_cf(:,r,:)); r2=squeeze(FD{e}.r_squared(:,r,:));
-    histogram(v(~isnan(v)),4:1:35,'FaceColor',cR); xlabel('Dominant peak frequency (Hz)'); ylabel('# slots'); grid on; title(sprintf('%s | %s',el{e},rn{r}));
+  for r=1:2
+    if r==1, v=[squeeze(FD{e}.dom_cf(:,1,:)); squeeze(FD{e}.dom_cf(:,2,:))]; else, v=squeeze(FD{e}.dom_cf(:,4,:)); end   % Motor = left and right values pooled, Frontal
+    subplot(2,2,(e-1)*2+r);
+    histogram(v(~isnan(v)),4:1:35,'FaceColor',cR); xlabel('Dominant peak frequency (Hz)'); ylabel('# slots'); grid on; title(sprintf('%s | %s',el{e},rn2{r}));
   end
 end
 sgtitle('Residents: distribution of the dominant FOOOF peak frequency (two humps: alpha and beta)');
@@ -195,7 +98,7 @@ bpE = '/home/acatalano/Desktop/Intuitive/IE_Task/Task2/';
 load([bpE 'Task2exit_ps_allExp_struct.mat']);      % Task2_exit_allExp  (fourierspctrm)
 load([bpE 'Task2grasp_ps_allExp_struct.mat']);     % Task2_grasp_allExp
 subjE = E2.subjects;  nSubjE = numel(subjE);  NUM_SLOTS_E = 80;
-ROIch = {[15 20 10],[13 19 9],[29 30 31],[4 5 6]};   % MotorLeft, MotorRight, Visual, Frontal (reference montage)
+ROIch = {[15 20 10 13 19 9],[4 5 6]};   % Motor (left+right joined), Frontal (reference montage); Visual removed
 freq_axis = Task2_exit_allExp{1}.freq;  freq_axis_even = linspace(freq_axis(1),freq_axis(end),length(freq_axis));
 tE = Task2_exit_allExp{1}.time;  tG = Task2_grasp_allExp{1}.time;
 winE = {find(tE>=-2.0,1,'first'):find(tE<=0.0,1,'last'), find(tG>=-0.5,1,'first'):find(tG<=1.0,1,'last')};
@@ -203,8 +106,8 @@ TFe = {Task2_exit_allExp, Task2_grasp_allExp};  epN = {'Exit','Grasp'};
 colE = lines(nSubjE);
 f = figure('Visible','on','Position',[50 50 1400 700],'Color','w');
 for e = 1:2
-  for r = 1:4
-    subplot(2,4,(e-1)*4+r); hold on;
+  for r = 1:2
+    subplot(2,2,(e-1)*2+r); hold on;
     for s = 1:nSubjE
       specs = nan(NUM_SLOTS_E,length(freq_axis_even));
       for slot = 1:NUM_SLOTS_E
@@ -224,7 +127,7 @@ for e = 1:2
     end
     xline(8,'k:'); xline(15,'k:'); xline(25,'k:'); yline(0,'k--','LineWidth',0.8);
     xlabel('Hz'); ylabel('Log power - 1/f'); grid on; xlim([freq_axis_even(1) freq_axis_even(end)]);
-    title(sprintf('%s | %s',rn{r},epN{e}),'Interpreter','none');
+    title(sprintf('%s | %s',rn2{r},epN{e}),'Interpreter','none');
   end
 end
 sgtitle('EXPERTS: aperiodic-corrected spectrum (one line per expert) - triangle = peak; Exit row: solid = alpha peak, dashed = other');
@@ -232,11 +135,13 @@ sv(f,'fig6_spectraCorrected_experts.png'); clear Task2_exit_allExp Task2_grasp_a
 
 %% Fig 7: RESIDENTS - same plot (spectra stored by Task_Res_FOOOF.m, already averaged over ROI channels and window)
 freqR = F.freq(:)'; freqR_even = linspace(freqR(1),freqR(end),numel(freqR));
-nSubjR = numel(F.subjects); colR = turbo(nSubjR); SPr = {F.Spec_exit, F.Spec_grasp};
+nSubjR = numel(F.subjects); colR = turbo(nSubjR);
+mg = @(S) cat(2, mean(S(:,1:2,:,:),2,'omitnan'), S(:,4,:,:));   % [subj x ROI x slot x freq]: Motor = mean of the two motor spectra (same number of channels), Frontal
+SPr = {mg(F.Spec_exit), mg(F.Spec_grasp)};
 f = figure('Visible','on','Position',[50 50 1400 700],'Color','w');
 for e = 1:2
-  for r = 1:4
-    subplot(2,4,(e-1)*4+r); hold on; nPl = 0;
+  for r = 1:2
+    subplot(2,2,(e-1)*2+r); hold on; nPl = 0;
     for s = 1:nSubjR
       specs = nan(size(F.Spec_grasp,3),numel(freqR_even));
       for slot = 1:size(F.Spec_grasp,3)
@@ -255,7 +160,7 @@ for e = 1:2
     end
     xline(8,'k:'); xline(15,'k:'); xline(25,'k:'); yline(0,'k--','LineWidth',0.8);
     xlabel('Hz'); ylabel('Log power - 1/f'); grid on; xlim([freqR_even(1) freqR_even(end)]);
-    title(sprintf('%s | %s (n=%d)',rn{r},epN{e},nPl),'Interpreter','none');
+    title(sprintf('%s | %s (n=%d)',rn2{r},epN{e},nPl),'Interpreter','none');
   end
 end
 sgtitle('RESIDENTS: aperiodic-corrected spectrum (one line per resident) - triangle = peak; Exit row: solid = alpha peak, dashed = other');

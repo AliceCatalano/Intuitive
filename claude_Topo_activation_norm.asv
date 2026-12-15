@@ -1,0 +1,380 @@
+% claude_Topo_activation_norm.m
+% =====================================================================================================
+% BRAIN ACTIVATION TOPOGRAPHIES (total-power normalised)
+% One figure per group: columns = Theta 4-8, Alpha 8-15, Beta 15-25 Hz ; rows = GRASP, MOVEMENT, EXIT window.
+%   grasp window     [grasp - 0.5, grasp + 0.5]
+%   movement window  4 s before the exit window   [exit - 4.5, exit - 0.5]
+%   exit window      [exit - 0.5, exit + 0.5]
+% A point is used only if grasp -> exit lasts >= 5 s (the three windows never overlap).
+%
+% GROUP = 'IR'  residents, SUCCESSFUL repetitions only (last3_successful_residents.csv).
+%               resident value = mean over its points in each scene, then mean over its scenes
+% GROUP = 'IE'  experts Task 2, ALL 20 repetitions.  expert value = mean over its points
+% Map = mean over the subjects, per channel. 3 SD rule per band at subject level.
+%
+% Power: (pow - m) / m, m = mean power of the subject over all trials, channels, frequencies and times (no baseline).
+% The band is taken AFTER the normalisation.
+%   GRASP    from the saved normalised TFR (IR_norm_grasp.mat / Task2_norm_grasp_allExp.mat)
+%   EXIT     new epoch [-0.7 0.7] s around the exit event
+%   MOVEMENT new epoch [-4.7 0.7] s around the exit event (the epoch must contain the lock event at 0 to find its slot); the TFR only covers -4.5 to -0.5 s
+%   exit and movement share one m (mean over both epochs of the subject); the grasp TFR keeps its own saved m
+% Figure: one colour scale for all 9 maps. Saved in DataStructures/Figures_<GROUP>_Topo/
+% =====================================================================================================
+clear; close all; clc;
+restoredefaultpath;
+addpath(fileparts(mfilename('fullpath')));
+addpath '/home/acatalano/Documents/MATLAB/fieldtrip-20250106';  ft_defaults;
+addpath '/home/acatalano/Matlab/eeglab_current/eeglab2026.0.0';  eeglab nogui;
+
+%% 1. SETTINGS
+GROUP       = 'IR';      % 'IR' residents | 'IE' experts Task 2
+RUN_COMPUTE = false;      % false: load the saved band values
+SAVE_FIGS   = true;
+
+EDGE   = 0.5;            % s, half width of the grasp and exit windows
+MIN_GE = 5;              % s, minimum grasp -> exit
+foi    = 2:0.5:40;
+
+bandNames = {'Theta', 'Alpha', 'Beta'};
+bandLim   = [4 8; 8 15; 15 25.01];
+nB        = 3;
+
+D = '/home/acatalano/Desktop/Intuitive/DataStructures/';
+out_file = [D sprintf('Topo_norm_%s.mat', GROUP)];
+fig_dir  = [D sprintf('Figures_%s_Topo', GROUP)];
+if SAVE_FIGS && ~exist(fig_dir, 'dir')
+    mkdir(fig_dir);
+end
+cache_dir = [D 'Topo_norm_cache/'];      % one file per subject, saved as soon as the subject is done (a rerun skips it)
+if ~exist(cache_dir, 'dir')
+    mkdir(cache_dir);
+end
+
+EEGref    = pop_loadset('filename', 'IR06_EO_downS_filt.set', 'filepath', '/home/acatalano/Desktop/Intuitive/');
+refLabels = {EEGref.chanlocs.labels}';
+nCh       = numel(refLabels);
+
+if strcmp(GROUP, 'IR')
+    base_path = '/home/acatalano/Desktop/Intuitive/IR_Task/ERDS_avgref';
+    exit_name = '%s_IR_exitERS_events.set';
+    pattern   = '^Ext_S(\d+)_T(\d+)_P(\d+)$';
+    graspFile = [base_path '/IR_norm_grasp.mat'];
+    graspVar  = 'IR_norm_grasp';
+    csv_file  = '/home/acatalano/Desktop/Intuitive/last3_successful_residents.csv';
+    NUM_SLOTS = 240;
+    NS        = 6;
+    gname     = 'Residents';
+else
+    base_path = '/home/acatalano/Desktop/Intuitive/IE_Task/Task2';
+    exit_name = '%s_Task2_exitERS_events.set';
+    pattern   = '^Ext(\d+)_R(\d+)$';
+    graspFile = [base_path '/Task2_norm_grasp_allExp.mat'];
+    graspVar  = 'Task2_norm_grasp_allExp';
+    NUM_SLOTS = 80;
+    NS        = 1;
+    gname     = 'Experts (Task 2)';
+end
+
+%% 2. COMPUTE
+if RUN_COMPUTE
+
+    % exit time minus grasp time of every slot
+    if strcmp(GROUP, 'IR')
+        T = load([D 'GraspERD_Times_IR.mat']);
+        X = load([D 'ExitERS_Times_IR.mat']);
+        subjects = T.subjects(:)';
+        nS = numel(subjects);
+        GE = nan(nS, NUM_SLOTS);
+        for s = 1:nS
+            for sc = 1:6
+                for rp = 1:10
+                    for pt = 1:4
+                        slot = (sc-1)*40 + (rp-1)*4 + pt;
+                        GE(s, slot) = X.ValidExitTimes(s, sc, rp, pt) - T.LastGraspBeforeEntry(s, sc, rp, pt);
+                    end
+                end
+            end
+        end
+    else
+        T = load([D 'GraspERD_Times_IE_T2.mat']);
+        X = load([D 'ExitERS_Times_IE_T2.mat']);
+        subjects = T.subjects(:)';
+        nS = numel(subjects);
+        GE = nan(nS, NUM_SLOTS);
+        for s = 1:nS
+            for rp = 1:20
+                for pt = 1:4
+                    slot = (rp-1)*4 + pt;
+                    GE(s, slot) = X.ValidExitTimes(s, rp, pt) - T.LastGraspBeforeEntry(s, rp, pt);
+                end
+            end
+        end
+    end
+
+    % band power per slot and channel: [subject x slot x channel x band]
+    chG = nan(nS, NUM_SLOTS, nCh, nB, 'single');
+    chM = chG;
+    chE = chG;
+    mConst = nan(nS, 1);
+
+    G = load(graspFile, 'subjects', graspVar);       % saved normalised grasp TFRs
+
+    for s = 1:nS
+        fprintf('\n=== %s ===\n', subjects{s});
+
+        % already computed in an earlier run: load it
+        subj_file = fullfile(cache_dir, sprintf('Topo_norm_%s_%s.mat', GROUP, subjects{s}));
+        if exist(subj_file, 'file')
+            S = load(subj_file);
+            chG(s, :, :, :) = S.gS;
+            chM(s, :, :, :) = S.mS;
+            chE(s, :, :, :) = S.eS;
+            mConst(s) = S.m;
+            fprintf('  loaded from %s\n', subj_file);
+            continue
+        end
+
+        % ---- GRASP window, from the saved normalised TFR
+        k = find(strcmp(G.subjects, subjects{s}));
+        if isempty(k)
+            warning('%s is not in the saved grasp TFR', subjects{s});
+            continue
+        end
+        TG = G.(graspVar){k};
+        [~, ro] = ismember(refLabels, TG.label);
+        if any(ro == 0)
+            error('Channel mismatch (grasp) for %s', subjects{s});
+        end
+        inWin = round(TG.time * 100) >= -round(EDGE * 100) & round(TG.time * 100) <= round(EDGE * 100);
+        powG  = mean(TG.powspctrm(:, ro, :, inWin), 4, 'omitnan');            % slot x chan x freq
+        for b = 1:nB
+            inBand = TG.freq >= bandLim(b, 1) & TG.freq < bandLim(b, 2);
+            chG(s, :, :, b) = mean(powG(:, :, inBand), 3);
+        end
+
+        % ---- EXIT and MOVEMENT windows: two new epochs around the exit event
+        EEG = pop_loadset('filename', sprintf(exit_name, subjects{s}), 'filepath', base_path);
+        types     = event_types(EEG);
+        lockTypes = unique(types(~cellfun(@isempty, regexp(types, pattern, 'once'))));
+
+        [Pe, slotE, freq] = epoch_power(EEG, lockTypes, [-0.7 0.7],  -0.5:0.05:0.5,   foi, pattern, GROUP, refLabels);
+        [Pm, slotM, ~]    = epoch_power(EEG, lockTypes, [-4.7 0.7],  -4.5:0.05:-0.55, foi, pattern, GROUP, refLabels);
+
+        % total-power normalisation, one m for both epochs
+        m = mean([Pe(:); Pm(:)], 'omitnan');
+        mConst(s) = m;
+        powE = mean((Pe - m) ./ m, 4, 'omitnan');                              % trial x chan x freq
+        powM = mean((Pm - m) ./ m, 4, 'omitnan');
+
+        for b = 1:nB
+            inBand = freq >= bandLim(b, 1) & freq < bandLim(b, 2);
+            bandE = mean(powE(:, :, inBand), 3);                               % trial x chan
+            bandM = mean(powM(:, :, inBand), 3);
+            for ep = 1:size(bandE, 1)
+                if ~isnan(slotE(ep))
+                    chE(s, slotE(ep), :, b) = bandE(ep, :);
+                end
+            end
+            for ep = 1:size(bandM, 1)
+                if ~isnan(slotM(ep))
+                    chM(s, slotM(ep), :, b) = bandM(ep, :);
+                end
+            end
+        end
+        fprintf('  %d exit epochs, %d movement epochs\n', size(Pe, 1), size(Pm, 1));
+
+        % save this subject now
+        gS = chG(s, :, :, :);
+        mS = chM(s, :, :, :);
+        eS = chE(s, :, :, :);
+        save(subj_file, 'gS', 'mS', 'eS', 'm');
+    end
+
+    valid = ~isnan(chG(:, :, 1, 1)) & ~isnan(chM(:, :, 1, 1)) & ~isnan(chE(:, :, 1, 1));
+    save(out_file, 'chG', 'chM', 'chE', 'GE', 'valid', 'subjects', 'bandNames', 'mConst', '-v7.3');
+else
+    load(out_file);
+    nS = numel(subjects);
+end
+
+%% 3. WHICH POINTS ARE USED
+longEnough = GE >= MIN_GE;
+scOf  = ceil((1:NUM_SLOTS) / 40);
+repOf = mod(ceil((1:NUM_SLOTS) / 4) - 1, 10) + 1;
+
+if strcmp(GROUP, 'IR')
+    succ = false(nS, NUM_SLOTS);
+    txt  = splitlines(strtrim(fileread(csv_file)));
+    for k = 2:numel(txt)
+        parts = strsplit(txt{k}, ',');
+        sidx  = find(strcmp(strtrim(parts{1}), subjects));
+        if isempty(sidx)
+            continue
+        end
+        for sc = 1:NS
+            cellTxt = regexprep(parts{sc + 1}, '[^0-9\-NR]', '');
+            if isempty(cellTxt) || strcmp(cellTxt, 'NR')
+                continue
+            end
+            reps = str2double(strsplit(cellTxt, '-'));
+            succ(sidx, scOf == sc & ismember(repOf, reps)) = true;
+        end
+    end
+    selTxt = 'SUCCESSFUL repetitions only';
+else
+    scOf = ones(1, NUM_SLOTS);
+    succ = true(nS, NUM_SLOTS);
+    selTxt = 'ALL 20 repetitions';
+end
+
+useP = valid & longEnough & succ;
+fprintf('\n=== %s, %s: %d points used from %d subjects ===\n', gname, selTxt, nnz(useP), nnz(any(useP, 2)));
+for s = 1:nS
+    fprintf('%-6s %3d points\n', subjects{s}, nnz(useP(s, :)));
+end
+
+%% 4. VALUE OF EACH SUBJECT: mean over its points (per scene, then over scenes), per channel
+W = {chG, chM, chE};
+wNames = {'Grasp', 'Movement', 'Exit'};
+
+V = nan(nS, 3, nCh, nB);                 % subject x window x channel x band
+for s = 1:nS
+    for w = 1:3
+        for b = 1:nB
+            perScene = nan(NS, nCh);
+            for sc = 1:NS
+                use = useP(s, :) & scOf == sc;
+                if any(use)
+                    x = reshape(W{w}(s, use, :, b), nnz(use), nCh);
+                    perScene(sc, :) = mean(x, 1, 'omitnan');
+                end
+            end
+            V(s, w, :, b) = mean(perScene, 1, 'omitnan');
+        end
+    end
+end
+
+% 3 SD rule per band
+for b = 1:nB
+    v = squeeze(mean(V(:, :, :, b), [2 3], 'omitnan'));
+    isOut = claude_outlier_flag(v, 3);
+    if any(isOut)
+        fprintf('  [%s] outlier removed (> 3 SD): %s\n', bandNames{b}, strjoin(subjects(isOut), ', '));
+        V(isOut, :, :, b) = NaN;
+    end
+end
+fprintf('  subjects per band (theta, alpha, beta): %s\n', mat2str(squeeze(sum(~isnan(V(:, 1, 1, :)), 1))'));
+
+Mmap = squeeze(mean(V, 1, 'omitnan'));   % window x channel x band
+
+%% 5. FIGURE: columns = bands, rows = moments, one colour scale
+lim = [min(Mmap, [], 'all') max(Mmap, [], 'all')];
+
+f = claude_figure_right(['Activation topographies ' gname], 1100, 1100);
+set(f, 'Color', 'w');
+for w = 1:3
+    for b = 1:nB
+        subplot(3, nB, (w - 1) * nB + b);
+        topoplot(Mmap(w, :, b), EEGref.chanlocs, 'gridscale', 100, 'headrad', 0.61, 'electrodes', 'off', 'maplimits', lim);
+        title(sprintf('%s | %s (n = %d)', bandNames{b}, wNames{w}, nnz(~isnan(V(:, w, 1, b)))), 'FontSize', 12);
+        
+    end 
+    if w == 3
+         
+        cb.Label.String = '(pow - m) / m'; 
+        endcolormap(f, 'jet'); 
+        cb = colorbar('Position', [0.93 0.25 0.014 0.5]);
+    end
+end
+
+
+if SAVE_FIGS
+    print(f, fullfile(fig_dir, sprintf('Topo_norm_%s.png', GROUP)), '-dpng', '-r130');
+    fprintf('Figure saved in %s\n', fig_dir);
+end
+
+
+%% Local functions
+function types = event_types(EEG)
+    % event types as char (same as claude_Task_Res_EpochsERDERS.m)
+    types = cell(1, numel(EEG.event));
+    for k = 1:numel(EEG.event)
+        t = EEG.event(k).type;
+        if ischar(t)
+            types{k} = t;
+        elseif isstring(t)
+            types{k} = char(t);
+        else
+            types{k} = '';
+        end
+    end
+end
+
+function [P, epSlot, freq] = epoch_power(EEG, lockTypes, epochWin, toi, foi, pattern, GROUP, refLabels)
+    % epochs around the lock events and TFR (hann, 0.2 s). P = [trial x chan x freq x time], epSlot = slot of every trial
+    EEGep = pop_epoch(EEG, lockTypes, epochWin, 'epochinfo', 'yes');
+
+    epSlot = nan(EEGep.trials, 1);
+    for ep = 1:EEGep.trials
+        epSlot(ep) = slot_of_epoch(EEGep, ep, pattern, GROUP);
+    end
+
+    % FieldTrip data built by hand
+    data = [];
+    data.label   = {EEGep.chanlocs.labels}';
+    data.fsample = EEGep.srate;
+    data.trial   = cell(1, EEGep.trials);
+    data.time    = cell(1, EEGep.trials);
+    for ep = 1:EEGep.trials
+        data.trial{ep} = double(EEGep.data(:, :, ep));
+        data.time{ep}  = EEGep.times / 1000;
+    end
+
+    cfg            = [];
+    cfg.output     = 'pow';
+    cfg.method     = 'mtmconvol';
+    cfg.taper      = 'hann';
+    cfg.pad        = 'nextpow2';
+    cfg.foi        = foi;
+    cfg.t_ftimwin  = 0.2 * ones(size(foi));
+    cfg.toi        = toi;
+    cfg.keeptrials = 'yes';
+    cfg.channel    = 'all';
+    TFR = ft_freqanalysis(cfg, data);
+
+    [~, ro] = ismember(refLabels, TFR.label);
+    if any(ro == 0)
+        error('Channel mismatch');
+    end
+    P    = TFR.powspctrm(:, ro, :, :);
+    freq = TFR.freq;
+end
+
+function slot = slot_of_epoch(EEGep, ep, pattern, GROUP)
+    % slot of an epoch from its lock event (the matching event closest to latency 0)
+    slot = nan;
+    typ = EEGep.epoch(ep).eventtype;
+    lat = EEGep.epoch(ep).eventlatency;
+    if ~iscell(typ), typ = {typ}; end
+    if ~iscell(lat), lat = {lat}; end
+
+    for k = 1:numel(typ)                 % event types of any class -> char
+        if isstring(typ{k})
+            typ{k} = char(typ{k});
+        elseif ~ischar(typ{k})
+            typ{k} = '';
+        end
+    end
+
+    idx = find(~cellfun(@isempty, regexp(typ, pattern, 'once')));
+    if isempty(idx)
+        return
+    end
+    [~, k] = min(abs(cellfun(@(x) x, lat(idx))));
+    tok = str2double(regexp(typ{idx(k)}, pattern, 'tokens', 'once'));
+    if strcmp(GROUP, 'IR')
+        slot = (tok(1) - 1) * 40 + (tok(2) - 1) * 4 + tok(3);
+    else
+        slot = (tok(2) - 1) * 4 + tok(1);
+    end
+end

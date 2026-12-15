@@ -31,10 +31,10 @@ eeglab nogui;
 addpath('/home/acatalano/Documents/MATLAB/fooof_mat/fooof_mat/');       % FOOOF (python wrapper)
 
 %% 1. SETTINGS -----------------------------------------------------------------------------------------
-USE_SAVED = true;        % true: use the saved spectra if they exist (skips the slow part)
+USE_SAVED = false;        % true: use the saved spectra if they exist (skips the slow part)
 SAVE_FIGS = true;
 SOURCE    = 'avgref';     % 'avgref' = IR_Task/ERDS_avgref (filtered + average reference);  'orig' = IR_Task/ERDS (original)
-EXCLUDE   = {'IR04'};
+EXCLUDE   = {};
 CUTOFF    = 75;           % score (%) that defines a successful trial (as in the modulation analysis)
 MIN_S     = 12;           % s, minimum usable duration of a repetition
 bands(1).name = 'Alpha';  bands(1).rng = [8 15];

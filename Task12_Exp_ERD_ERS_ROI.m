@@ -1,5 +1,5 @@
 % Task_ERD_ERS_ROI.m
-% Computes beta AND high-alpha ERD, ERS and modulation. Results split by ROI: MotorLeft, MotorRight, Visual, Frontal
+% Computes beta AND high-alpha ERD, ERS and modulation. Results split by ROI: Motor (left+right joined), Frontal
 % Switch between Task1 (6 scenarios x 4 points = 24 slots) and Task2 (20 reps     x 4 points = 80 slots)
 % by commenting/uncommenting the marked sections below
 
@@ -33,10 +33,9 @@ nSlots     = size(grasp_data, 2);   % 24 or 80
 NUM_POINTS = 4;
 
 % ROI definitions
-ROI.MotorLeft  = [15, 20, 10];
-ROI.MotorRight = [13, 19, 9];
-ROI.Visual     = [29, 30, 31];
-ROI.Frontal    = [4,  5,  6];
+ROI.Motor       = [15, 20, 10, 13, 19, 9];   % the two motor ROIs joined (before: MotorLeft [15 20 10] + MotorRight [13 19 9])
+ROI.Frontal     = [4,  5,  6];
+% (the Visual ROI [29 30 31] was removed from the analysis: broken occipital electrodes in several subjects)
 roi_names      = fieldnames(ROI);
 nROI           = numel(roi_names);
 
@@ -108,6 +107,11 @@ end
 
 save(fullfile(base_path, ['ERD_ERS_Modulation_' save_suffix '_ROI_bands.mat']),'ERD_all','ERS_all','Mod_all','roi_names','BANDS','subjects','-v7.3');
 fprintf('\n=== SAVED: ERD_ERS_Modulation_%s_ROI_bands.mat ===\n', save_suffix);
+
+%% OUTLIER SUBJECTS: same rule in every script (> 3 SD from the group mean, per band) -> NaN in all metrics (saved file unchanged)
+So = struct('ERD_all', ERD_all, 'ERS_all', ERS_all, 'Mod_all', Mod_all);
+[So, ~] = claude_drop_outliers(So, 'experts', subjects);
+ERD_all = So.ERD_all;   ERS_all = So.ERS_all;   Mod_all = So.Mod_all;
 
 %% PLOTS
 metrics     = {'ERD','ERS','Modulation'};
@@ -190,42 +194,10 @@ for b = 1:nBands
             if r == nROI, xlabel(outer_label, 'FontSize',9); end
             hold off;
         end
+    claude_same_ylim(gcf);   % one y range for every panel of the figure
     sgtitle(sprintf('%s — %s: learning curve (mean ± SD across suture points)', save_suffix, band_label), 'FontSize',13);
     end
-    %% Plot 2: per suture point — rows=ROI, cols=metric
-    figure('Name', sprintf('%s — %s — per suture point', save_suffix, band_label), ...
-        'Position', [50 50 900 900]);
-
-    for r = 1:nROI
-        for m = 1:3
-            subplot(nROI, 3, (r-1)*3 + m);
-            hold on;
-
-            D      = data_fields{m};
-            D_subj = squeeze(D(b,r,:,:));
-            D_3d = reshape(D_subj, nSubj, NUM_POINTS, NUM_OUTER);  D_3d = permute(D_3d, [1 3 2]); ;
-            D_pt   = squeeze(nanmean(D_3d, 2));
-            mn     = nanmean(D_pt, 1);
-            sd     = nanstd(D_pt,  0, 1);
-
-            fill([1:NUM_POINTS, NUM_POINTS:-1:1], ...
-                 [mn+sd, fliplr(mn-sd)], ...
-                 COLORS_ROI(r,:), 'FaceAlpha', 0.15, 'EdgeColor', 'none');
-            plot(1:NUM_POINTS, mn, 's-', 'LineWidth', 2.0, 'Color', COLORS_ROI(r,:));
-
-            
-            xlim([0.5, NUM_POINTS+0.5]);
-            xticks(1:NUM_POINTS); xticklabels(pt_labels);
-            grid on; box on;
-
-            if r == 1, title(metrics{m}, 'FontSize',11,'FontWeight','bold'); end
-            if m == 1, ylabel(roi_names{r}, 'FontSize',10,'FontWeight','bold'); end
-            if r == nROI, xlabel('Suture point', 'FontSize',9); end
-            hold off;
-        end
-    end
-    sgtitle(sprintf('%s — %s: per suture point (mean ± SD across %s)', save_suffix, band_label, lower(outer_label)), 'FontSize',13);
-     end
+    % (Plot 2, the experts' per-suture-point analysis, was removed)
 
     %% Plot 3: heatmaps — rows=ROI, cols=metric
     figure('Name', sprintf('%s — %s — heatmaps', save_suffix, band_label), ...
@@ -304,5 +276,6 @@ for r = 1:nROI
         hold off;
     end
 end
+claude_same_ylim(gcf);   % one y range for every panel of the figure
 sgtitle(sprintf('%s — Beta vs HighAlpha by ROI (mean ± SD across suture points)', ...
     save_suffix), 'FontSize',13);

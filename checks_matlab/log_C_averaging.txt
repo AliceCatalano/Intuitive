@@ -1,0 +1,17 @@
+[Warning: Name is nonexistent or not a directory:
+/home/acatalano/Desktop/Virtues_Data] 
+Residents, mean of dB per point (rule used now): 48 tests, Holm < .05 in 3 cells
+Residents, ratio of mean powers: 48 tests, Holm < .05 in 0 cells
+[Warning: MATLAB has disabled some advanced graphics rendering features by
+switching to software OpenGL. For more information, click <a
+href="matlab:opengl('problems')">here</a>.] 
+Experts, mean of dB per point (rule used now): 24 tests, Holm < .05 in 1 cells
+Experts, ratio of mean powers: 24 tests, Holm < .05 in 1 cells
+        group            roi_band             column         reference    n     dB_meanlog    holm_meanlog    dB_ratio    holm_ratio
+    _____________    _________________    _______________    _________    __    __________    ____________    ________    __________
+
+    {'Residents'}    {'Motor alpha'  }    {'Sc5'        }    {'grasp'}    21     0.55021        0.036625      0.41058       0.30156 
+    {'Residents'}    {'Motor alpha'  }    {'Sc6'        }    {'grasp'}    19     0.56974        0.034026      0.45842       0.30156 
+    {'Residents'}    {'Frontal alpha'}    {'Sc4'        }    {'grasp'}    19     0.64516        0.022243      0.53267       0.12207 
+    {'Experts'  }    {'Frontal beta' }    {'all 20 reps'}    {'exit' }    10      0.4248        0.046875      0.37457      0.046875 
+

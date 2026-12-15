@@ -1,0 +1,203 @@
+% claude_Exp_Cluster_MoveGraspExit_sharedM.m
+% =====================================================================================================
+% EXPERTS (IE), Task 2: cluster-based permutation test between the three moments of the suture point
+%   MOVEMENT vs GRASP        and        MOVEMENT vs EXIT
+% Positive t = more power in the MOVEMENT window.
+% Same as claude_Exp_Cluster_MoveGraspExit.m with two changes:
+%   1. the grasp window is normalised with the SAME constant m as movement and exit (before, it kept the m of its own TFR)
+%      grasp_new = (grasp + 1) * m_grasp / m_shared - 1        m_grasp per subject from checks/out/check1_m.csv
+%   2. cfg.correcttail = 'prob': the cluster p-values are two-tailed (doubled)
+%   grasp window     [grasp - 0.5, grasp + 0.5]
+%   movement window  [exit - 4.5, exit - 0.5]
+%   exit window      [exit - 0.5, exit + 0.5]
+% Input : DataStructures/Topo_norm_IE.mat   (made by claude_Topo_activation_norm.m with GROUP = 'IE')
+%         band power per slot and channel, total-power normalised: chG, chM, chE [subject x slot x channel x band]
+% Points: ALL 20 repetitions (no success criterion); a point is used if the three windows are valid and grasp -> exit >= 5 s.
+% Value of an expert and channel = mean over its used points.
+% Test  : same as Task_Exp_ClusterFirstLast.m: paired t (depsamplesT), montecarlo, cluster over neighbouring channels
+%         (distance 1, at least 2 channels), clusteralpha 0.05, maxsum, two-sided, alpha 0.05, all 1024 permutations (exact p).
+%         One test per band (Theta 4-8, Alpha 8-15, Beta 15-25 Hz) and per comparison.
+% Output: DataStructures/Exp_Cluster_MoveGraspExit_sharedM.mat ; figure in DataStructures/Figures_IE_Topo/
+%         rows = comparisons, columns = bands, t-map, black dots = channels of the significant clusters (p < 0.05)
+% =====================================================================================================
+clear; close all; clc;
+restoredefaultpath;
+addpath(fileparts(mfilename('fullpath')));
+addpath '/home/acatalano/Documents/MATLAB/fieldtrip-20250106';  ft_defaults;
+addpath '/home/acatalano/Matlab/eeglab_current/eeglab2026.0.0';  eeglab nogui;
+
+%% 1. SETTINGS
+D        = '/home/acatalano/Desktop/Intuitive/DataStructures/';
+fig_dir  = [D 'Figures_IE_Topo/'];
+if ~exist(fig_dir, 'dir')
+    mkdir(fig_dir);
+end
+m_file   = '/home/acatalano/Desktop/Intuitive/checks/out/check1_m.csv';
+MIN_GE   = 5;            % s, minimum grasp -> exit
+NUM_PERM = 'all';            % 10 experts = 1024 unique permutations: all of them are run, p-values are exact
+SAVE_FIGS = true;
+
+EEGref    = pop_loadset('filename', 'IR06_EO_downS_filt.set', 'filepath', '/home/acatalano/Desktop/Intuitive/');
+refLabels = {EEGref.chanlocs.labels}';
+nCh       = numel(refLabels);
+
+% electrode positions, needed to find the neighbouring channels (as in Task_Res_TFR_claude.m)
+elec = [];
+elec.label   = refLabels;
+elec.chanpos = [[EEGref.chanlocs.X]' [EEGref.chanlocs.Y]' [EEGref.chanlocs.Z]'];
+elec.elecpos = elec.chanpos;
+
+%% 2. DATA
+S = load([D 'Topo_norm_IE.mat']);       % chG, chM, chE, GE, valid, subjects, bandNames
+subjects  = S.subjects;
+bandNames = S.bandNames;
+nS = numel(subjects);
+nB = numel(bandNames);
+
+useP = S.valid & S.GE >= MIN_GE;        % subject x slot
+
+% grasp window with the shared normalisation constant
+M = readtable(m_file);
+M = M(strcmp(M.group, 'IE'), :);
+[found, row] = ismember(subjects(:), M.subject);
+if ~all(found)
+    error('m_grasp missing for some subjects in %s', m_file);
+end
+mGrasp  = M.m_grasp(row);
+mShared = S.mConst(:);
+if any(abs(M.m_exit_move(row) - mShared) > 1e-4)
+    error('the shared m of the csv file does not match Topo_norm: run checks/check1a_m.py again');
+end
+chG = double(S.chG);
+for s = 1:nS
+    chG(s, :, :, :) = (chG(s, :, :, :) + 1) * mGrasp(s) / mShared(s) - 1;
+    fprintf('  %-5s m grasp %.4f | m shared %.4f | ratio %.3f\n', subjects{s}, mGrasp(s), mShared(s), mGrasp(s) / mShared(s));
+end
+W = {chG, S.chM, S.chE};
+
+% value of each expert: mean over its used points, per channel and band
+V = nan(nS, 3, nCh, nB);                % subject x window (grasp, movement, exit) x channel x band
+for s = 1:nS
+    for w = 1:3
+        for b = 1:nB
+            x = reshape(W{w}(s, useP(s, :), :, b), nnz(useP(s, :)), nCh);
+            if ~isempty(x)
+                V(s, w, :, b) = mean(x, 1, 'omitnan');
+            end
+        end
+    end
+end
+keep = ~any(isnan(V(:, 1, 1, :)), 4);   % experts with at least one used point
+fprintf('Experts in the test: %d of %d (%s)\n', nnz(keep), nS, strjoin(subjects(keep), ', '));
+for s = 1:nS
+    fprintf('  %-5s %2d points used\n', subjects{s}, nnz(useP(s, :)));
+end
+nKeep = nnz(keep);
+
+%% 3. CLUSTER TESTS
+comp(1).name = 'Movement vs Grasp';  comp(1).other = 1;
+comp(2).name = 'Movement vs Exit';   comp(2).other = 3;
+MOVE = 2;
+
+cfg_n = [];
+cfg_n.method        = 'distance';
+cfg_n.neighbourdist = 1;
+
+Results = struct();
+tmap = nan(2, nB, nCh);
+sigCh = cell(2, nB);
+pmin = ones(2, nB);                  % smallest cluster p of each test, 1 = no cluster formed
+SIDED = 'two-sided';                 % cfg.correcttail = 'prob'; used in the figure titles
+
+for c = 1:2
+    for b = 1:nB
+        % one FieldTrip structure per condition: subject x channel
+        Gm = [];
+        Gm.label     = refLabels;
+        Gm.freq      = mean([4 25]);
+        Gm.dimord    = 'subj_chan_freq';
+        Gm.elec      = elec;
+        Gm.powspctrm = reshape(V(keep, MOVE, :, b), nKeep, nCh, 1);
+        Go = Gm;
+        Go.powspctrm = reshape(V(keep, comp(c).other, :, b), nKeep, nCh, 1);
+
+        cfg = [];
+        cfg.method           = 'montecarlo';
+        cfg.statistic        = 'ft_statfun_depsamplesT';
+        cfg.correctm         = 'cluster';
+        cfg.clusteralpha     = 0.05;
+        cfg.clusterstatistic = 'maxsum';
+        cfg.minnbchan        = 2;
+        cfg.tail             = 0;
+        cfg.clustertail      = 0;
+        cfg.alpha            = 0.05;
+        cfg.correcttail      = 'prob';     % two-tailed p-values
+        cfg.numrandomization = NUM_PERM;
+        cfg.neighbours       = ft_prepare_neighbours(cfg_n, Gm);
+        cfg.design           = [1:nKeep 1:nKeep; ones(1, nKeep) 2 * ones(1, nKeep)];
+        cfg.uvar             = 1;
+        cfg.ivar             = 2;
+
+        stat = ft_freqstatistics(cfg, Gm, Go);          % movement - other
+        Results.(sprintf('c%d', c)).(bandNames{b}) = stat;
+        tmap(c, b, :) = stat.stat;
+
+        % significant channels
+        sig = [];
+        allp = 1;
+        if isfield(stat, 'posclusters') && ~isempty(stat.posclusters)
+            allp = [allp, stat.posclusters.prob];
+            for k = find([stat.posclusters.prob] < 0.05)
+                sig = [sig; find(stat.posclusterslabelmat == k)];
+            end
+        end
+        if isfield(stat, 'negclusters') && ~isempty(stat.negclusters)
+            allp = [allp, stat.negclusters.prob];
+            for k = find([stat.negclusters.prob] < 0.05)
+                sig = [sig; find(stat.negclusterslabelmat == k)];
+            end
+        end
+        sigCh{c, b} = sig;
+        pmin(c, b)  = min(allp);
+
+        if numel(allp) == 1
+            fprintf('%s | %-5s: no cluster formed\n', comp(c).name, bandNames{b});
+        else
+            fprintf('%s | %-5s: %d significant channels, smallest cluster p = %.3f\n', comp(c).name, bandNames{b}, numel(sig), min(allp));
+        end
+    end
+end
+
+save([D 'Exp_Cluster_MoveGraspExit_sharedM.mat'], 'Results', 'tmap', 'sigCh', 'bandNames', 'comp', 'keep', 'subjects', 'NUM_PERM');
+
+%% 4. FIGURE: rows = comparisons, columns = bands, t-map, same limits everywhere
+f = claude_figure_right('Experts cluster test', 1100, 750);
+set(f, 'Color', 'w');
+colormap(f, 'jet');
+for c = 1:2
+    for b = 1:nB
+        subplot(2, nB, (b) + (c - 1) * nB);
+        topoplot(squeeze(tmap(c, b, :)), EEGref.chanlocs, 'gridscale', 100, 'headrad', 0.61, 'electrodes', 'off', ...
+            'maplimits', [-5 5], 'emarker2', {sigCh{c, b}, 'o', [0 0 0], 5, 1});
+        if pmin(c, b) == 1
+            ptxt = sprintf('no cluster (%s)', SIDED);
+        else
+            ptxt = sprintf('smallest cluster p = %.3f (%s)', pmin(c, b), SIDED);
+        end
+        title({sprintf('%s | %s', comp(c).name, bandNames{b}), ptxt}, 'FontSize', 11);
+    end
+end
+ax = findobj(f, 'Type', 'axes');          % leave room at the top for the main title
+for k = 1:numel(ax)
+    p = get(ax(k), 'Position');
+    set(ax(k), 'Position', [p(1) p(2) * 0.88 p(3) p(4) * 0.88]);
+end
+cb = colorbar('Position', [0.93 0.25 0.014 0.5]);
+cb.Label.String = 't (movement - other)';
+sgtitle({sprintf('Experts (Task 2), all 20 repetitions, n = %d: cluster test between windows', nKeep), ...
+    sprintf('black dots = channels of a cluster with p < 0.05 (%s), shared m', SIDED)}, 'FontSize', 12);
+
+if SAVE_FIGS
+    print(f, fullfile(fig_dir, 'Exp_Cluster_MoveGraspExit_sharedM.png'), '-dpng', '-r130');
+    fprintf('Figure saved in %s\n', fig_dir);
+end

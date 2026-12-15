@@ -1,0 +1,23 @@
+neighbours per channel: min 5, median 8, max 10 (distance unit: head radius ~ 1.00)
+
+===== IR: n = 21, 1048 points; max |saved tmap - replica| below =====
+Movement vs Grasp  Theta | saved p 0.030969030969030968 (correcttail=no) | replica err 7.9e-07: +4ch p=0.0263 || GRASP RE-NORMALISED: +13ch p=0.0054 (t -0.50..3.68, was -1.40..2.55)
+        channels: Fp1,Fp2,F3,Fz
+Movement vs Grasp  Alpha | saved p 0.007992007992007992 (correcttail=no) | replica err 6.7e-07: +8ch p=0.0053 || GRASP RE-NORMALISED: +9ch p=0.0116 (t 0.15..5.01, was -0.40..5.60)
+        channels: Fp1,Fp2,F3,Fz,F4,F8,FC1,T8
+Movement vs Grasp  Beta  | saved p none     (correcttail=no) | replica err 2.4e-06: no cluster || GRASP RE-NORMALISED: +22ch p=0.0014 (t 0.99..3.99, was 0.35..4.81)
+Movement vs Exit   Theta | saved p 0.003996003996003996 (correcttail=no) | replica err 6.4e-07: -13ch p=0.0036
+        channels: Fp1,Fp2,F3,Fz,F4,FC1,FC2,T7,Cz,TP9,CP5,CP1,P3
+Movement vs Exit   Alpha | saved p none     (correcttail=no) | replica err 8.7e-07: no cluster
+Movement vs Exit   Beta  | saved p 0.022977022977022976 (correcttail=no) | replica err 8.5e-07: +3ch p=0.0203
+        channels: F4,FC2,C4
+
+===== IE: n = 10, 531 points; max |saved tmap - replica| below =====
+Movement vs Grasp  Theta | saved p none     (correcttail=no) | replica err 2.5e-06: no cluster || GRASP RE-NORMALISED: no cluster (t -2.06..2.16, was -2.47..2.90)
+Movement vs Grasp  Alpha | saved p none     (correcttail=no) | replica err 2.0e-06: no cluster || GRASP RE-NORMALISED: no cluster (t -2.18..3.59, was -2.26..3.86)
+Movement vs Grasp  Beta  | saved p 0.000999000999000999 (correcttail=no) | replica err 9.8e-06: +18ch p=0.0010 || GRASP RE-NORMALISED: +15ch p=0.0029 (t -0.11..3.95, was 0.49..6.14)
+        channels: F7,F3,F4,F8,FC1,FC2,FC6,C3,C4,TP9,CP5,P7,Pz,P4,P8,PO9,O1,PO10
+Movement vs Exit   Theta | saved p none     (correcttail=no) | replica err 2.7e-06: no cluster
+Movement vs Exit   Alpha | saved p none     (correcttail=no) | replica err 2.3e-06: no cluster
+Movement vs Exit   Beta  | saved p 0.002997002997002997 (correcttail=no) | replica err 7.7e-06: +13ch p=0.0029
+        channels: Fp1,Fp2,F7,F3,Fz,F4,F8,FC5,FC1,TP10,P4,P8,O2

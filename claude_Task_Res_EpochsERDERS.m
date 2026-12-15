@@ -36,6 +36,7 @@ LOG = {};   % {subject, condition, lock event lost, reason}
 
 for s = 1:numel(subjects)
     subject = subjects{s};
+    
     fprintf('\n=== %s ===\n', subject);
 
     for c = 1:numel(cond)

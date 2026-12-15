@@ -3,13 +3,13 @@
 % computed ONLY on the three successful repetitions that let the resident move to the next scenario (+ their plots).
 % ONE SCRIPT = what used to be claude_Task_Res_ERDERS_ROI.m + claude_Task_Res_ERDERS_Last3.m. Four switches below:
 %   RUN_ROI    compute ERD/ERS/modulation per ROI and slot from the TFR files (slow). false: load the saved result
-%   PLOT_ROI   plots of all the ROIs: by scenario / by repetition / by suture point, and Beta vs Alpha
+%   PLOT_ROI   plots of all the ROIs: by scenario / by suture point, and Beta vs Alpha
 %   RUN_LAST3  compute the values of the 3 successful repetitions of every scenario (needs last3_successful_residents.csv)
 %   PLOT_LAST3 plots of the 3 successful repetitions: by scenario and by suture point
 %
 % PART 1  Same definitions as the experts (Task12_Exp_ERD_ERS_ROI.m):
 %   ROIs (channel indices in the reference order, as for the experts):
-%       MotorLeft [15 20 10] | MotorRight [13 19 9] | Visual [29 30 31] | Frontal [4 5 6]
+%       Motor [15 20 10 13 19 9] (left and right joined) | Frontal [4 5 6]   (Visual removed)
 %   Bands: Beta 15-25 Hz | Alpha 8-15 Hz   (the experts' "high alpha" band)
 %   ERD  : grasp-locked epoch, ROI-mean band power, MINIMUM over time in [-0.5, 1.0] s
 %   ERS  : exit-locked epoch , ROI-mean band power, MAXIMUM over time in [-2.0, 0.0] s
@@ -63,10 +63,9 @@ T        = load(times_file);
 subjects = T.subjects;
 nSubj    = numel(subjects);
 
-ROI.MotorLeft  = [15, 20, 10];
-ROI.MotorRight = [13, 19, 9];
-ROI.Visual     = [29, 30, 31];
-ROI.Frontal    = [4,  5,  6];
+ROI.Motor       = [15, 20, 10, 13, 19, 9];   % the two motor ROIs joined (before: MotorLeft [15 20 10] + MotorRight [13 19 9])
+ROI.Frontal     = [4,  5,  6];
+% (the Visual ROI [29 30 31] was removed from the analysis: broken occipital electrodes in several subjects)
 roi_names = fieldnames(ROI);
 nROI      = numel(roi_names);
 
@@ -149,7 +148,7 @@ for i = 1:nSubj
         end
     end
 
-    fprintf('  slots with ERD: %d | with ERS: %d | with modulation: %d (Beta, MotorLeft)\n', ...
+    fprintf('  slots with ERD: %d | with ERS: %d | with modulation: %d (Beta, Motor)\n', ...
         nnz(~isnan(ERD_all(1,1,i,:))), nnz(~isnan(ERS_all(1,1,i,:))), nnz(~isnan(Mod_all(1,1,i,:))));
 end
 
@@ -172,6 +171,11 @@ else
     roi_names = S0.roi_names;   BANDS = S0.BANDS;   subjects = S0.subjects;   nSubj = numel(subjects);
     fprintf('Loaded %s (RUN_ROI = false)\n', out_file);
 end
+
+% same outlier rule in every script: subject > 3 SD from the group mean (per band) -> NaN in all metrics (the saved file is not changed)
+So = struct('ERD_6d', ERD_6d, 'ERS_6d', ERS_6d, 'Mod_6d', Mod_6d, 'Mod_all', reshape(permute(Mod_6d, [1 2 3 6 5 4]), size(Mod_6d,1), size(Mod_6d,2), size(Mod_6d,3), []));
+[So, ~] = claude_drop_outliers(So, 'residents', subjects);
+ERD_6d = So.ERD_6d;   ERS_6d = So.ERS_6d;   Mod_6d = So.Mod_6d;
 
 if PLOT_ROI
     plot_ERDERS_ROI(ERD_6d, ERS_6d, Mod_6d, roi_names, BANDS, SAVE_FIGS, fig_dir, MIN_N);
@@ -280,7 +284,7 @@ end
 %  one figure per band. Curves are mean +/- SD ACROSS SUBJECTS; a point is drawn
 %  only if at least MIN_N subjects contribute (residents have 3-10 repetitions
 %  per scenario, so the later repetitions have fewer subjects).
-%  Figures per band:  1) by scenario   2) by repetition   3) by suture point
+%  Figures per band:  1) by scenario   2) by suture point
 %  Plus one figure comparing Beta vs Alpha by scenario.
 %% ---------------------------------------------------------------------
 function plot_ERDERS_ROI(ERD_6d, ERS_6d, Mod_6d, roi_names, BANDS, saveFigs, figDir, minN)
@@ -300,9 +304,8 @@ function plot_ERDERS_ROI(ERD_6d, ERS_6d, Mod_6d, roi_names, BANDS, saveFigs, fig
     % x axes: 'keep' = dimension of D=[subj sc rep pt] kept on the x axis
     axes_def(1) = struct('name', 'by scenario',         'keep', 2, 'n', nScn, 'xlab', 'Scenario', ...
                          'tick', {arrayfun(@(x) sprintf('Sc%d', x), 1:nScn, 'UniformOutput', false)}, 'mk', 'o-');
-    axes_def(2) = struct('name', 'by repetition',       'keep', 3, 'n', nRep, 'xlab', 'Repetition', ...
-                         'tick', {arrayfun(@(x) sprintf('Rep%d', x), 1:nRep, 'UniformOutput', false)}, 'mk', 'o-');
-    axes_def(3) = struct('name', 'by suture point',     'keep', 4, 'n', nPt, 'xlab', 'Suture point', ...
+    % (a 'by repetition' x axis was removed: it averages the repetitions over scenarios, which merges different scenarios)
+    axes_def(2) = struct('name', 'by suture point',     'keep', 4, 'n', nPt, 'xlab', 'Suture point', ...
                          'tick', {arrayfun(@(x) sprintf('Pt%d', x), 1:nPt, 'UniformOutput', false)}, 'mk', 's-');
 
     for b = 1:nBands
@@ -320,11 +323,7 @@ function plot_ERDERS_ROI(ERD_6d, ERS_6d, Mod_6d, roi_names, BANDS, saveFigs, fig
                     draw_curve(1:ad.n, mn, sd, COL_ROI(r,:), ad.mk);
 
                     xlim([0.5 ad.n+0.5]); xticks(1:ad.n);
-                    if ad.keep == 3   % repetition axis: show how many subjects contribute
-                        xticklabels(arrayfun(@(k) sprintf('%d\n(n=%d)', k, nn(k)), 1:ad.n, 'UniformOutput', false));
-                    else
-                        xticklabels(ad.tick);
-                    end
+                    xticklabels(ad.tick);
                     grid on; box on;
                     if r == 1, title(metrics{m}, 'FontSize', 11, 'FontWeight', 'bold'); end
                     if m == 1, ylabel(roi_names{r}, 'FontSize', 10, 'FontWeight', 'bold'); end
@@ -333,13 +332,15 @@ function plot_ERDERS_ROI(ERD_6d, ERS_6d, Mod_6d, roi_names, BANDS, saveFigs, fig
                     ylimsCol(m,:) = [min([ylimsCol(m,1) yl(1)], [], 'omitnan'), max([ylimsCol(m,2) yl(2)], [], 'omitnan')];
                 end
             end
-            % same y range for all ROIs of a metric
-            for r = 1:nROI
-                for m = 1:3
-                    subplot(nROI, 3, (r-1)*3 + m);
-                    if all(~isnan(ylimsCol(m,:))), ylim(ylimsCol(m,:)); end
-                end
-            end
+            % ORIGINAL: same y range for all ROIs of a metric -> the Visual ROI (O2) flattened the other ROIs
+            % for r = 1:nROI
+            %     for m = 1:3
+            %         subplot(nROI, 3, (r-1)*3 + m);
+            %         if all(~isnan(ylimsCol(m,:))), ylim(ylimsCol(m,:)); end
+            %     end
+            % end
+            % NOW: ONE y range for every panel of the figure
+            claude_same_ylim(fig);
             sgtitle(sprintf('Residents - %s (%d-%d Hz): %s (mean \\pm SD across subjects, n>=%d)', ...
                 BANDS(b).name, BANDS(b).fmin, BANDS(b).fmax, ad.name, minN), 'FontSize', 13);
             if saveFigs
@@ -369,6 +370,7 @@ function plot_ERDERS_ROI(ERD_6d, ERS_6d, Mod_6d, roi_names, BANDS, saveFigs, fig
             if r == nROI, xlabel('Scenario', 'FontSize', 9); end
         end
     end
+    claude_same_ylim(fig);   % one y range for every panel of the figure
     sgtitle('Residents - Beta vs Alpha by scenario (mean \pm SD across subjects)', 'FontSize', 13);
     if saveFigs, saveas(fig, fullfile(figDir, 'IR_Beta_vs_Alpha_by_scenario.png')); end
 end
@@ -442,11 +444,14 @@ function plot_last3(ERD, ERS, Mod, ERDp, ERSp, Modp, roi_names, BANDS, saveFigs,
                     ylc(m,:) = [min([ylc(m,1) yl(1)], [], 'omitnan'), max([ylc(m,2) yl(2)], [], 'omitnan')];
                 end
             end
-            for r = 1:nR
-                for m = 1:3
-                    subplot(nR, 3, (r-1)*3 + m); ylim(ylc(m,:));
-                end
-            end
+            % ORIGINAL: same y range for all ROIs of a metric -> the Visual ROI (O2) flattened the other ROIs
+            % for r = 1:nR
+            %     for m = 1:3
+            %         subplot(nR, 3, (r-1)*3 + m); ylim(ylc(m,:));
+            %     end
+            % end
+            % NOW: ONE y range for every panel of the figure
+            claude_same_ylim(fig);
             vname = {'by scenario', 'by suture point (mean over scenarios)'};
             sgtitle(sprintf('Residents, 3 successful repetitions - %s (%d-%d Hz): %s', ...
                 BANDS(b).name, BANDS(b).fmin, BANDS(b).fmax, vname{view}), 'FontSize', 13);

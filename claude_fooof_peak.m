@@ -24,12 +24,15 @@ function out = claude_fooof_peak(f, spec, fitRange, bandRng, S)
     if isempty(pyChecked)                                     % MATLAB must use the Python that has the 'fooof' package
         PY = '/home/acatalano/ros_env/bin/python';              % fooof 1.1.1 is installed here
         pe = pyenv;
-        if pe.Status == "NotLoaded", pyenv('Version', PY); pe = pyenv; end
+        if pe.Status == "NotLoaded" && ~contains(char(pe.Executable), 'ros_env')      % MATLAB started from the activated venv already points at it: leave it alone
+            pyenv('Version', PY); pe = pyenv;
+        end
         try
             py.importlib.import_module('fooof');
-        catch
-            error(['MATLAB is using the Python %s, which has no "fooof" package. Restart MATLAB and run this script again first thing ' ...
-                   '(the script then selects %s), or run  pyenv(''Version'', ''%s'')  in a fresh MATLAB.'], char(pe.Executable), PY, PY);
+        catch ME
+            error(['Could not import "fooof" in the Python %s (status %s). Underlying MATLAB message: %s\n' ...
+                   'If the Python is not %s, restart MATLAB and run again first thing, or run  pyenv(''Version'', ''%s'')  in a fresh MATLAB.'], ...
+                   char(pe.Executable), char(pe.Status), ME.message, PY, PY);
         end
         fprintf('FOOOF python: %s\n', char(pe.Executable));
         pyChecked = true;

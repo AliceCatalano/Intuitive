@@ -74,6 +74,14 @@ GraspT    = T.LastGraspBeforeEntry;   % [nSubj x 6 x 10 x 4]
 ValidExit = X.ValidExitTimes;         % [nSubj x 6 x 10 x 4] validated exits
 RepDur    = T.RepDur;                 % [nSubj x 6 x 10]
 
+% Repetitions whose EEG marker number differs from the behavioural folder number, found by comparing durations.
+% {subject, behaviour sc, behaviour rep, EEG marker sc, EEG marker rep}; NaN = no EEG marker belongs to it.
+% IR06: from Sc3 rep 7 to the end, each repetition is under the PREVIOUS marker (durations agree within 1.5 s).
+MARKER_MAP = {'IR06',3,6, NaN,NaN;  'IR06',3,7, 3,6;  'IR06',3,8, 3,7;  'IR06',3,9, 3,8; ...
+              'IR06',4,1, 3,9;      'IR06',4,2, 4,1;  'IR06',4,3, 4,2; ...
+              'IR06',5,1, 4,3;      'IR06',5,2, 5,1;  'IR06',5,3, 5,2;  'IR06',5,4, 5,3;  'IR06',5,5, 5,4;  'IR06',5,6, 5,5; ...
+              'IR06',6,1, 5,6;      'IR06',6,2, 6,1;  'IR06',6,3, 6,2;  'IR06',6,4, 6,3};
+
 LOG = {};   % {subject, sc, rep, reason}
 
 for s = 1:numel(subjects)
@@ -121,8 +129,14 @@ for s = 1:numel(subjects)
             end
 
             % 2) MS and ME markers
-            msAll = [EEG.event(strcmp(types, sprintf('MS%d_%d', sc, tr))).latency];
-            meAll = [EEG.event(strcmp(types, sprintf('ME%d_%d', sc, tr))).latency];
+            msc = sc;   mtr = tr;      % marker numbers = behaviour numbers, unless listed in MARKER_MAP
+            k = find(strcmp(MARKER_MAP(:,1), subject) & [MARKER_MAP{:,2}]' == sc & [MARKER_MAP{:,3}]' == tr);
+            if ~isempty(k)
+                msc = MARKER_MAP{k,4};   mtr = MARKER_MAP{k,5};
+                fprintf('  Sc%d Rep%02d: using EEG markers %g_%g (MARKER_MAP)\n', sc, tr, msc, mtr);
+            end
+            msAll = [EEG.event(strcmp(types, sprintf('MS%d_%d', msc, mtr))).latency];
+            meAll = [EEG.event(strcmp(types, sprintf('ME%d_%d', msc, mtr))).latency];
             if isempty(msAll) || isempty(meAll)
                 LOG(end+1,:) = {subject, sc, tr, sprintf('no %s%s marker', tern(isempty(msAll),'MS ',''), tern(isempty(meAll),'ME',''))}; %#ok<SAGROW>
                 fprintf('  Sc%d Rep%02d: MS/ME missing -> no events\n', sc, tr);

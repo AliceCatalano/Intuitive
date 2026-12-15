@@ -1,0 +1,42 @@
+Holm family sizes = number of non-NaN p-values in the array passed to claude_holm_adjust
+  Residents movement window vs 0: 6 scenes x 2 ROI x 2 bands x 2 refs: 48
+  Experts movement window vs 0: 3 rep groups x 2 ROI x 2 bands x 2 refs: 24
+  Scene / first-last blocks (each test type separately): 2 ROI x 2 bands x 2 refs: 8
+  Step 1 residents: 2 ROI x 2 bands x 2 refs x 3 models: 24
+  Step 1 experts: 2 ROI x 2 bands x 2 refs x 2 models: 16
+  Step 2: 2 models x 2 ROI x 6 measures: 24
+  Step 3, per model and RAW/REL table: 4 phases x 2 ROI x 3 bands: 24
+
+===== IR =====
+  movement window alpha vs grasp, used points                n=21  max |z| 2.32 (IR13)  removed: nobody   [largest possible z = 4.36]
+  movement window alpha vs grasp, all reps (Step 1, block 4.2) n=21  max |z| 2.06 (IR25)  removed: nobody   [largest possible z = 4.36]
+  movement window alpha vs exit, used points                 n=21  max |z| 1.90 (IR08)  removed: nobody   [largest possible z = 4.36]
+  movement window alpha vs exit, all reps (Step 1, block 4.2) n=21  max |z| 2.61 (IR08)  removed: nobody   [largest possible z = 4.36]
+  movement window beta vs grasp, used points                 n=21  max |z| 2.41 (IR21)  removed: nobody   [largest possible z = 4.36]
+  movement window beta vs grasp, all reps (Step 1, block 4.2) n=21  max |z| 2.00 (IR21)  removed: nobody   [largest possible z = 4.36]
+  movement window beta vs exit, used points                  n=21  max |z| 2.25 (IR14)  removed: nobody   [largest possible z = 4.36]
+  movement window beta vs exit, all reps (Step 1, block 4.2) n=21  max |z| 2.33 (IR08)  removed: nobody   [largest possible z = 4.36]
+  Step 3 log10 theta power (mean of phases, ROIs) [rule not applied] n=21  max |z| 1.89 (IR05)  removed: nobody   [largest possible z = 4.36]
+  Step 3 log10 alpha power (mean of phases, ROIs) [rule not applied] n=21  max |z| 1.68 (IR06)  removed: nobody   [largest possible z = 4.36]
+  Step 3 log10 beta power (mean of phases, ROIs) [rule not applied] n=21  max |z| 1.84 (IR23)  removed: nobody   [largest possible z = 4.36]
+  Step 2 raw theta (log10, mean of ROIs) [rule not applied]  n=21  max |z| 1.99 (IR05)  removed: nobody   [largest possible z = 4.36]
+  Step 2 raw alpha (log10, mean of ROIs) [rule not applied]  n=21  max |z| 1.76 (IR06)  removed: nobody   [largest possible z = 4.36]
+  Step 2 raw beta (log10, mean of ROIs) [rule not applied]   n=21  max |z| 1.88 (IR06)  removed: nobody   [largest possible z = 4.36]
+  Topography / cluster values theta (mean windows, channels) n=21  max |z| 2.01 (IR23)  removed: nobody   [largest possible z = 4.36]
+  Topography / cluster values alpha (mean windows, channels) n=21  max |z| 1.92 (IR10)  removed: nobody   [largest possible z = 4.36]
+  Topography / cluster values beta (mean windows, channels)  n=21  max |z| 2.11 (IR23)  removed: nobody   [largest possible z = 4.36]
+
+===== IE =====
+  movement window alpha vs grasp, used points                n=10  max |z| 2.19 (IE09)  removed: nobody   [largest possible z = 2.85]
+  movement window alpha vs exit, used points                 n=10  max |z| 2.34 (IE03)  removed: nobody   [largest possible z = 2.85]
+  movement window beta vs grasp, used points                 n=10  max |z| 1.77 (IE07)  removed: nobody   [largest possible z = 2.85]
+  movement window beta vs exit, used points                  n=10  max |z| 2.25 (IE03)  removed: nobody   [largest possible z = 2.85]
+  Step 3 log10 theta power (mean of phases, ROIs) [rule not applied] n=10  max |z| 1.50 (IE09)  removed: nobody   [largest possible z = 2.85]
+  Step 3 log10 alpha power (mean of phases, ROIs) [rule not applied] n=10  max |z| 2.00 (IE09)  removed: nobody   [largest possible z = 2.85]
+  Step 3 log10 beta power (mean of phases, ROIs) [rule not applied] n=10  max |z| 2.39 (IE04)  removed: nobody   [largest possible z = 2.85]
+  Step 2 raw theta (log10, mean of ROIs) [rule not applied]  n=10  max |z| 1.51 (IE10)  removed: nobody   [largest possible z = 2.85]
+  Step 2 raw alpha (log10, mean of ROIs) [rule not applied]  n=10  max |z| 1.98 (IE09)  removed: nobody   [largest possible z = 2.85]
+  Step 2 raw beta (log10, mean of ROIs) [rule not applied]   n=10  max |z| 2.38 (IE04)  removed: nobody   [largest possible z = 2.85]
+  Topography / cluster values theta (mean windows, channels) n=10  max |z| 1.86 (IE04)  removed: nobody   [largest possible z = 2.85]
+  Topography / cluster values alpha (mean windows, channels) n=10  max |z| 2.65 (IE09)  removed: nobody   [largest possible z = 2.85]
+  Topography / cluster values beta (mean windows, channels)  n=10  max |z| 1.53 (IE10)  removed: nobody   [largest possible z = 2.85]
