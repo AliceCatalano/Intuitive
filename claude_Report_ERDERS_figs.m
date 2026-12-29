@@ -53,7 +53,7 @@ for g = 1:2
                     [mn, sd, nn] = summarize(M, MIN_N);
                     draw_curve(mn, sd, G(g).col);
                     x = 1:numel(mn);   xlim([0.5 numel(mn)+0.5]);   xticks(x);
-                    if ad.keep == 3, xticklabels(arrayfun(@(k) sprintf('%d\\newline(n=%d)', k, nn(k)), x, 'UniformOutput', false));
+                    if ad.keep == 3, xticklabels(arrayfun(@(k) sprintf('%d', k), x, 'UniformOutput', false)); xtickangle(0); set(gca, 'FontSize', 7);   % n per repetition is in tableG_minmax.csv
                     else, xticklabels(arrayfun(@(k) sprintf('%d', k), x, 'UniformOutput', false)); end
                     grid on; box on;                                   % y range: MATLAB default, per panel
                     if r == 1, title(metrics{m}, 'FontSize', 11, 'FontWeight', 'bold'); end

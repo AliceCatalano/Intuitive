@@ -1,0 +1,194 @@
+claude_Corr_Training
+
+Repetition used as "first" (first one with EEG):
+  IR02: scenario 1 rep 2, scenario 6 rep 1
+  IR04: scenario 1 rep 2, scenario 6 rep 1
+  IR05: scenario 1 rep 1, scenario 6 rep 1
+  IR06: scenario 1 rep 1, scenario 6 rep 1
+  IR07: scenario 1 rep 1, scenario 6 rep 2
+  IR08: scenario 1 rep 2, scenario 6 rep 1
+  IR09: scenario 1 rep 1, scenario 6 rep 1
+  IR10: scenario 1 rep 1, scenario 6 rep 1
+  IR11: scenario 1 rep 1, scenario 6 rep 1
+  IR12: scenario 1 rep 2, scenario 6 rep 1
+  IR13: scenario 1 rep 2, scenario 6 rep 1
+  IR14: scenario 1 rep 1, scenario 6 rep 1
+  IR16: scenario 1 rep 1, scenario 6 rep 1
+  IR17: scenario 1 rep 1, scenario 6 rep 1
+  IR18: scenario 1 rep 4, scenario 6 rep 1
+  IR19: scenario 1 rep 1, scenario 6 rep 1
+  IR21: scenario 1 rep 1, scenario 6 rep 1
+  IR22: scenario 1 rep 1, scenario 6 rep 1
+  IR23: scenario 1 rep 2, scenario 6 rep 1
+  IR24: scenario 1 rep 2, scenario 6 rep 1
+  IR25: scenario 1 rep 2, scenario 6 rep 1
+Residents A change - Beta, movement vs grasp | grasp | EEG: outlier removed: IR13
+[Warning: MATLAB has disabled some advanced graphics rendering features by switching to software OpenGL. For
+more information, click <a href="matlab:opengl('problems')">here</a>.] 
+Residents A change - Beta, movement vs grasp | movement | EEG: outlier removed: IR13
+Residents A change - Beta, movement vs grasp | exit | EEG: outlier removed: IR13
+Residents A change - Theta (4-8 Hz), movement vs exit | movement | EEG: outlier removed: IR23
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+  IE01: first rep 1, last rep 19
+  IE02: first rep 1, last rep 20
+  IE03: first rep 1, last rep 20
+  IE04: first rep 1, last rep 20
+  IE05: first rep 1, last rep 20
+  IE07: first rep 1, last rep 19
+  IE08: first rep 1, last rep 20
+  IE09: first rep 1, last rep 20
+  IE10: first rep 1, last rep 20
+  IE11: first rep 1, last rep 20
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+        <strong>group</strong>          <strong>question</strong>                    <strong>cluster</strong>                       <strong>eeg</strong>               <strong>behaviour</strong>           <strong>n</strong>         <strong>r</strong>             <strong>p</strong>        <strong>p_holm</strong> 
+    <strong>_____________</strong>    <strong>____________</strong>    <strong>____________________________________</strong>    <strong>____________</strong>    <strong>______________________</strong>    <strong>__</strong>    <strong>__________</strong>    <strong>_________</strong>    <strong>_______</strong>
+
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'contrast'}    {'change in time'    }    10       0.70909     0.027514    0.88045
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'contrast'}    {'change in path'    }    10       0.61212     0.066469          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in time'    }    10      -0.51515      0.13282          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in path'    }    10      -0.46667      0.17822          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in time'    }    10      -0.45455      0.19093          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'grasp'   }    {'change in time'    }    10       0.39394      0.26289          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in PS'      }    10        0.3697       0.2956          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in accuracy'}    10      -0.35758       0.3128          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in path'    }    10       0.35758       0.3128          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'movement'}    {'change in PS'      }    10      -0.30909      0.38705          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in path'    }    10      -0.29697      0.40695          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'exit'    }    {'change in time'    }    10      -0.29697      0.40695          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'contrast'}    {'change in PS'      }    10      -0.29697      0.40695          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in time'    }    10       0.26061      0.46968          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in PS'      }    10      -0.26061      0.46968          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'exit'    }    {'change in path'    }    10      -0.26061      0.46968          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'contrast'}    {'change in accuracy'}    10       0.24848      0.49156          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'grasp'   }    {'change in accuracy'}    10       0.21212      0.55991          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in time'    }    10      -0.18788      0.60757          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'movement'}    {'change in time'    }    10       0.16364      0.65672          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'grasp'   }    {'change in path'    }    10       0.13939       0.7072          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'movement'}    {'change in accuracy'}    10      -0.11515      0.75883          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in PS'      }    10       0.10303      0.78502          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'movement'}    {'change in path'    }    10      0.090909      0.81142          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'exit'    }    {'change in accuracy'}    10     -0.078788        0.838          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in accuracy'}    10      0.066667      0.86475          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in accuracy'}    10     -0.066667      0.86475          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'exit'    }    {'change in PS'      }    10      0.054545      0.89164          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in path'    }    10     -0.042424      0.91863          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in accuracy'}    10      0.042424      0.91863          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs exit'          }    {'grasp'   }    {'change in PS'      }    10     -0.030303      0.94571          1
+    {'Experts'  }    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in PS'      }    10    -0.0060606            1          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'contrast'}    {'path'              }    10       0.84242     0.004459    0.14269
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'contrast'}    {'accuracy'          }    10      -0.81818    0.0068111    0.21115
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'contrast'}    {'PS'                }    10      -0.80606    0.0082356    0.24707
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'exit'    }    {'path'              }    10      -0.64848     0.049043          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'grasp'   }    {'path'              }    10      -0.50303      0.14337          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'movement'}    {'path'              }    10      -0.49091      0.15444          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'contrast'}    {'time'              }    10       0.45455      0.19093          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'exit'    }    {'accuracy'          }    10       0.39394      0.26289          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'exit'    }    {'time'              }    10      -0.34545      0.33055          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'time'              }    10       0.30909      0.38705          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'exit'    }    {'PS'                }    10       0.29697      0.40695          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'time'              }    10       0.24848      0.49156          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'grasp'   }    {'time'              }    10      -0.24848      0.49156          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'grasp'   }    {'accuracy'          }    10       0.24848      0.49156          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'movement'}    {'accuracy'          }    10       0.24848      0.49156          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'time'              }    10       0.22424      0.53669          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'accuracy'          }    10       0.22424      0.53669          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'movement'}    {'time'              }    10      -0.18788      0.60757          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'accuracy'          }    10       0.13939       0.7072          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'grasp'   }    {'PS'                }    10       0.12727      0.73289          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'PS'                }    10      -0.11515      0.75883          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs exit'          }    {'movement'}    {'PS'                }    10       0.11515      0.75883          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'path'              }    10       0.10303      0.78502          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'PS'                }    10       0.10303      0.78502          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'accuracy'          }    10      0.078788        0.838          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'PS'                }    10      0.078788        0.838          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'path'              }    10      0.042424      0.91863          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'accuracy'          }    10     -0.030303      0.94571          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'PS'                }    10      0.018182      0.97284          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'time'              }    10      0.018182      0.97284          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'path'              }    10     0.0060606            1          1
+    {'Experts'  }    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'path'              }    10    -0.0060606            1          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'total repetitions' }    20      -0.42582     0.061209          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in accuracy'}    19       0.43333     0.065282          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in accuracy'}    19       0.37544      0.11394          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'change in accuracy'}    19       0.35614      0.13492          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'change in PS'      }    19       0.33158      0.16548          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in PS'      }    19       0.32105      0.17996          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'total repetitions' }    21      -0.28553       0.2096          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in PS'      }    19       0.28772       0.2315          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in path'    }    20       -0.2782      0.23408          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'change in accuracy'}    20       0.25865      0.26967          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in accuracy'}    19       0.24386      0.31296          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'change in path'    }    20      -0.23459        0.318          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in time'    }    21       0.20779      0.36441          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'change in PS'      }    20       0.21053      0.37131          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'total repetitions' }    21      -0.20404      0.37499          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in path'    }    20          -0.2      0.39617          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in PS'      }    19       0.19474      0.42267          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'change in PS'      }    20       0.18647      0.42948          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in path'    }    21       0.17403      0.44886          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in path'    }    20      -0.17143      0.46822          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'change in time'    }    20      -0.15338      0.51699          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'exit'    }    {'total repetitions' }    20      -0.12448      0.60105          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in accuracy'}    20       0.11579      0.62591          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'total repetitions' }    21      -0.10952      0.63652          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'change in time'    }    20     -0.093233      0.69538          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'change in time'    }    20     -0.091729       0.7001          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'contrast'}    {'change in PS'      }    20     -0.091729       0.7001          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'movement'}    {'total repetitions' }    20     -0.082988      0.72796          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'total repetitions' }    21     -0.077576       0.7382          1
+    {'Residents'}    {'A change'}    {'Beta, movement vs grasp'         }    {'grasp'   }    {'total repetitions' }    20      0.074689      0.75432          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'change in accuracy'}    20     -0.067669      0.77708          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'change in time'    }    20     -0.064662      0.78687          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'change in path'    }    21     -0.055844       0.8104          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'change in path'    }    21     -0.054545      0.81479          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'change in time'    }    21      0.028571      0.90344          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'change in time'    }    21      0.022078      0.92583          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'change in accuracy'}    20      0.018045      0.94172          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'change in path'    }    21      0.016883      0.94378          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'change in PS'      }    20      0.006015      0.98225          1
+    {'Residents'}    {'A change'}    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'change in time'    }    21    -0.0012987      0.99775          1
+    {'Residents'}    {'B start' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'total repetitions' }    21      -0.24511      0.28421          1
+    {'Residents'}    {'B start' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'total repetitions' }    21       0.14537      0.52952          1
+    {'Residents'}    {'B start' }    {'Beta, movement vs grasp'         }    {'movement'}    {'total repetitions' }    21      -0.12582      0.58684          1
+    {'Residents'}    {'B start' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'total repetitions' }    21      -0.10952      0.63652          1
+    {'Residents'}    {'B start' }    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'total repetitions' }    21      0.056063      0.80927          1
+    {'Residents'}    {'B start' }    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'total repetitions' }    21      0.030639      0.89511          1
+    {'Residents'}    {'B start' }    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'total repetitions' }    21      0.011734      0.95974          1
+    {'Residents'}    {'B start' }    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'total repetitions' }    21     0.0078227      0.97315          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'path'              }    21      -0.45844     0.038027          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'path'              }    21      -0.35844      0.11113          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'path'              }    21      -0.31688      0.16149          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'accuracy'          }    21       0.30519      0.17818          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'time'              }    21        0.2961      0.19196          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'path'              }    21      -0.29221      0.19809          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'time'              }    21      -0.26234      0.24955          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'accuracy'          }    21       0.23377      0.30634          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'accuracy'          }    21      -0.23117      0.31187          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'time'              }    21           0.2      0.38301          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'path'              }    21       0.18961      0.40865          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'time'              }    21      -0.18182       0.4285          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'time'              }    21       0.17662      0.44201          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'accuracy'          }    21       0.15325      0.50559          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'exit'    }    {'PS'                }    21       0.13506      0.55798          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'accuracy'          }    21      -0.12727      0.58117          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'PS'                }    21       0.12597      0.58508          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'grasp'   }    {'PS'                }    21       0.11039      0.63282          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'accuracy'          }    21          -0.1      0.66548          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'time'              }    21     -0.093506       0.6862          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'path'              }    21      0.076623      0.74111          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'time'              }    21     -0.074026      0.74968          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'contrast'}    {'accuracy'          }    21      0.066234      0.77555          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'path'              }    21      0.062338      0.78857          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'time'              }    21     -0.057143      0.80603          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'movement'}    {'PS'                }    21      0.048052      0.83679          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'accuracy'          }    21     -0.035065      0.88113          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'exit'    }    {'PS'                }    21     -0.035065      0.88113          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'PS'                }    21     -0.031169      0.89451          1
+    {'Residents'}    {'C level' }    {'Beta, movement vs grasp'         }    {'contrast'}    {'path'              }    21      0.025974      0.91239          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'movement'}    {'PS'                }    21      0.018182      0.93929          1
+    {'Residents'}    {'C level' }    {'Theta (4-8 Hz), movement vs exit'}    {'grasp'   }    {'PS'                }    21             0            1          1
+
+Saved tableK_correlations.csv and tableK_subject_values.csv
+diary off

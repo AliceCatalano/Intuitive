@@ -31,7 +31,7 @@ eeglab nogui;
 addpath('/home/acatalano/Documents/MATLAB/fooof_mat/fooof_mat/');       % FOOOF (python wrapper)
 
 %% 1. SETTINGS -----------------------------------------------------------------------------------------
-USE_SAVED = false;        % true: use the saved spectra if they exist (skips the slow part)
+USE_SAVED = true;         % true: use the saved spectra if they exist (skips the slow part)
 SAVE_FIGS = true;
 SOURCE    = 'avgref';     % 'avgref' = IR_Task/ERDS_avgref (filtered + average reference);  'orig' = IR_Task/ERDS (original)
 EXCLUDE   = {};

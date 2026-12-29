@@ -132,7 +132,7 @@ MOVE = 2;
 
 cfg_n = [];
 cfg_n.method        = 'distance';
-cfg_n.neighbourdist = 2;
+cfg_n.neighbourdist = 3;
 
 Results = struct();
 tmap = nan(2, nB, nCh);
@@ -158,7 +158,7 @@ for c = 1:2
         cfg.correctm         = 'cluster';
         cfg.clusteralpha     = 0.05;
         cfg.clusterstatistic = 'maxsum';
-        cfg.minnbchan        = 2;
+        cfg.minnbchan        = 3;
         cfg.tail             = 0;
         cfg.clustertail      = 0;
         cfg.alpha            = 0.05;

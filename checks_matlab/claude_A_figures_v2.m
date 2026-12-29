@@ -120,7 +120,7 @@ end
 NPERM = {100000, 'all'};
 cfg_n = [];
 cfg_n.method        = 'distance';
-cfg_n.neighbourdist = 1;
+cfg_n.neighbourdist = 0.8;
 T = table();
 rng(1);
 for g = 1:2

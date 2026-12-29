@@ -20,6 +20,7 @@ clear; close all; clc;
 restoredefaultpath;
 addpath '/home/acatalano/Desktop/Intuitive';   % claude_ helper functions
 addpath '/home/acatalano/Documents/MATLAB/fieldtrip-20250106';  ft_defaults;
+addpath('/home/acatalano/Documents/MATLAB/fooof_mat/fooof_mat/');          % FOOOF (python wrapper)
 
 %% 1. SETTINGS
 ROOT      = '/home/acatalano/Desktop/Intuitive/';
@@ -29,7 +30,7 @@ fig_dir   = [OUT 'figs/'];
 if ~exist(fig_dir, 'dir')
     mkdir(fig_dir);
 end
-RUN_FOOOF = true;           % false: load the peaks saved by a previous run (E2_IAF_v2.mat)
+RUN_FOOOF = false;           % false: load the peaks saved by a previous run (E2_IAF_v2.mat)
 ALPHA_HW  = 2;              % Hz, alpha = IAF +/- ALPHA_HW
 BETA_HW   = 5;              % Hz, beta  = beta peak +/- BETA_HW (10 Hz wide, like the fixed 15-25)
 MIN_GE    = 5;
@@ -54,6 +55,9 @@ if RUN_FOOOF
         o = claude_fooof_peak(Pk.fAxis, spec, FIT, fixedLim);
         IAF(s) = o.cf(1);
         BP(s)  = o.cf(2);
+    end
+    if all(isnan(IAF))
+        error('FOOOF found no alpha peak for any expert: read the FOOOF ERROR lines above (path, python, or the call itself)');
     end
     save([OUT 'E2_IAF_v2.mat'], 'IAF', 'BP', 'subjects');
 else
@@ -168,12 +172,12 @@ for v = 1:2
     xlabel('Frequency (Hz)');
     ylabel('Power (dB, Motor ROI)');
     if v == 1
-        what = sprintf('fixed bands: alpha %g-%g Hz, beta %g-%g Hz', fixedLim(1, 1), fixedLim(1, 2), fixedLim(2, 1), fixedLim(2, 2));
+        what = sprintf('fixed: alpha %g-%g Hz, beta %g-%g Hz', fixedLim(1, 1), fixedLim(1, 2), fixedLim(2, 1), fixedLim(2, 2));
     else
-        what = sprintf('own bands: alpha %.1f-%.1f Hz (IAF %.1f), beta %.1f-%.1f Hz', ownLim(s0, 1, 1), ownLim(s0, 1, 2), IAF(s0), ownLim(s0, 2, 1), ownLim(s0, 2, 2));
+        what = sprintf('own: alpha %.1f-%.1f Hz (IAF %.1f), beta %.1f-%.1f Hz', ownLim(s0, 1, 1), ownLim(s0, 1, 2), IAF(s0), ownLim(s0, 2, 1), ownLim(s0, 2, 2));
     end
-    title({what, sprintf('movement vs grasp: alpha %+.2f dB, beta %+.2f dB | vs exit: alpha %+.2f, beta %+.2f dB', ...
-        MD(s0, 1, 1, 1, v), MD(s0, 1, 2, 1, v), MD(s0, 1, 1, 2, v), MD(s0, 1, 2, 2, v))}, 'FontSize', 10);
+    title({what, sprintf('movement vs grasp: alpha %+.2f dB, beta %+.2f dB', MD(s0, 1, 1, 1, v), MD(s0, 1, 2, 1, v)), ...
+        sprintf('movement vs exit: alpha %+.2f dB, beta %+.2f dB', MD(s0, 1, 1, 2, v), MD(s0, 1, 2, 2, v))}, 'FontSize', 9);
     if v == 1
         legend(h, {'grasp window', 'movement window', 'exit window'}, 'Location', 'northeast');
     end

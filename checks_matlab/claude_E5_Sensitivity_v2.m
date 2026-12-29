@@ -92,7 +92,7 @@ end
 nRow = numel(lab);
 xl = max(abs([G(1).lo(:); G(1).hi(:); G(2).lo(:); G(2).hi(:)]));
 xl = ceil(xl * 2) / 2;
-f = claude_figure_right('Sensitivity', 1300, 750);
+f = claude_figure_right('Sensitivity', 1500, 780);
 set(f, 'Color', 'w');
 for g = 1:2
     subplot(1, 2, g);
@@ -122,9 +122,10 @@ for g = 1:2
     set(gca, 'YTick', 1:nRow, 'YTickLabel', fliplr(lab), 'FontSize', 8);
     xlabel('Effect size dz (paired Cohen''s d) with 95% confidence interval');
     title({sprintf('%s, n = %d', groups{g}, G(g).n), ...
-        sprintf('grey band = |dz| below %.2f, not detectable with 80%% power (alpha .05, %s); %.2f with alpha .05/6', G(g).mdes05, SIDED, G(g).mdes05b)}, 'FontSize', 10);
+        sprintf('grey band: |dz| < %.2f (80%% power, alpha .05, %s)', G(g).mdes05, SIDED), ...
+        sprintf('|dz| < %.2f with alpha .05/6', G(g).mdes05b)}, 'FontSize', 10);
+    set(gca, 'Position', [0.20 + (g - 1) * 0.50, 0.12, 0.28, 0.68]);          % fixed room for the long y labels and the 3-line title
 end
-shrink_axes(f);
 sgtitle('Which effects could these samples detect? Red = interval excludes 0, dark = interval includes 0 (the null results)', 'FontSize', 11);
 if SAVE_FIGS
     exportgraphics(f, [fig_dir 'E5_Sensitivity.png'], 'Resolution', 200);

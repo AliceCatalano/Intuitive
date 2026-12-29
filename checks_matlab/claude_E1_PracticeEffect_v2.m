@@ -11,7 +11,7 @@
 %         repetition = 1...20 as a continuous predictor, slope in dB per repetition; expert = random intercept.
 %         Check: the same with a random slope  (repetition | expert)  (only reported, may not converge with n = 10).
 % TEST 2, channel-wise cluster test:  slope of every expert and channel (least squares over the repetitions, at least MIN_REPS
-%         repetitions) compared with 0, paired t (depsamplesT against zeros), montecarlo cluster, distance 1, >= 2 channels,
+%         repetitions) compared with 0, paired t (depsamplesT against zeros), montecarlo cluster, distance 0.8, >= 2 channels,
 %         clusteralpha 0.05, maxsum, TWO-SIDED (correcttail = 'prob'), all 1024 permutations (exact p).
 %
 % Output: checks_matlab/E1_PracticeEffect_v2.mat, tableE1_practice.csv, figs/E1_Practice_ROI.png, figs/E1_Practice_Topo.png
@@ -146,7 +146,7 @@ fprintf('\nCluster test on the slopes: %d experts (%s)\n', nKeep, strjoin(subjec
 
 cfg_n = [];
 cfg_n.method        = 'distance';
-cfg_n.neighbourdist = 1;
+cfg_n.neighbourdist = 0.8;
 
 Gm = [];
 Gm.label     = refLabels;

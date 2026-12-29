@@ -30,7 +30,7 @@ addpath '/home/acatalano/Documents/MATLAB/fieldtrip-20250106';  ft_defaults;
 addpath '/home/acatalano/Matlab/eeglab_current/eeglab2026.0.0';  eeglab nogui;
 
 %% 1. SETTINGS
-RUN_COMPUTE = true;
+RUN_COMPUTE = false;
 SAVE_FIGS   = true;
 MOVE_LEN    = 4;        % s, length of the movement window (same as the residents)
 MOVE_ANCHOR = 'end';    % 'end' = counted back from the exit | 'start' = counted from the grasp

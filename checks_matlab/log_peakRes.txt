@@ -1,0 +1,214 @@
+[Warning: colordef will be removed in a future
+release.] 
+eeglab: options file is ~/eeg_options.m
+Retrieving plugin versions from server...
+Retrieving download statistics...
+EEGLAB: adding "EEG-BIDS" v? (see >> help eegplugin_eegbids) - new version 10.5 available
+EEGLAB: adding "ICLabel" v? (see >> help eegplugin_iclabel) - new version 1.7 available (critical bug fix)
+EEGLAB: adding "bva-io" v1.75 (see >> help eegplugin_bva_io)
+EEGLAB: adding "clean_rawdata" v? (see >> help eegplugin_clean_rawdata) - new version 2.12 available
+EEGLAB: adding "dipfit" v? (see >> help eegplugin_dipfit) - new version 5.6 available
+EEGLAB: adding "firfilt" v? (see >> help eegplugin_firfilt) - new version 2.8 available
+Residents analysed (21): IR02 IR04 IR05 IR06 IR07 IR08 IR09 IR10 IR11 IR12 IR13 IR14 IR16 IR17 IR18 IR19 IR21 IR22 IR23 IR24 IR25
+(excluded: )
+Loaded the saved spectra /home/acatalano/Desktop/Intuitive/DataStructures/IR_AlphaBetaPeak_wholeRep_avgref.mat
+
+
+################ ALL TRIALS ################
+Repetitions with a value: 620
+/usr/lib/python3.12/importlib/__init__.py:90: DeprecationWarning: 
+The `fooof` package is being deprecated and replaced by the `specparam` (spectral parameterization) package.
+This version of `fooof` (1.1) is fully functional, but will not be further updated.
+New projects are recommended to update to using `specparam` (see Changelog for details).
+  return _bootstrap._gcd_import(name[level:], package, level)
+FOOOF python: /home/acatalano/ros_env/bin/python
+  FOOOF done: IR02
+  FOOOF done: IR04
+  FOOOF done: IR05
+  FOOOF done: IR06
+  FOOOF done: IR07
+  FOOOF done: IR08
+  FOOOF done: IR09
+  FOOOF done: IR10
+  FOOOF done: IR11
+  FOOOF done: IR12
+  FOOOF done: IR13
+  FOOOF done: IR14
+  FOOOF done: IR16
+  FOOOF done: IR17
+  FOOOF done: IR18
+  FOOOF done: IR19
+  FOOOF done: IR21
+  FOOOF done: IR22
+  FOOOF done: IR23
+  FOOOF done: IR24
+  FOOOF done: IR25
+
+Alpha PEAK OF EACH RESIDENT, WHOLE RECORDING (FOOOF, range 8-15 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+res                   MotorLeft               MotorRight              Motor (L+R)
+IR02          9.41 (h0.60 w1.1)        9.05 (h0.48 w1.3)        9.31 (h0.52 w1.1)
+IR04         12.56 (h0.18 w4.1)       11.44 (h0.16 w1.0)       12.12 (h0.17 w3.3)
+IR05         10.37 (h0.25 w1.0)       10.37 (h0.27 w1.0)       10.37 (h0.26 w1.0)
+IR06          9.63 (h0.14 w1.0)        9.66 (h0.13 w1.0)        9.65 (h0.14 w1.0)
+IR07         11.07 (h0.23 w3.0)       10.27 (h0.15 w3.2)       11.98 (h0.19 w5.4)
+IR08          9.68 (h0.41 w2.9)        9.34 (h0.55 w1.0)        9.77 (h0.50 w2.3)
+IR09         11.23 (h0.47 w1.9)        9.09 (h0.56 w1.4)        9.17 (h0.52 w1.5)
+IR10         9.87 (h0.06 w1.0)~                      NaN                      NaN
+IR11         10.88 (h0.20 w3.1)       11.24 (h0.17 w4.6)       10.81 (h0.18 w3.4)
+IR12          9.04 (h0.13 w2.5)        9.20 (h0.10 w1.8)                      NaN
+IR13         12.02 (h0.34 w2.8)       12.97 (h0.20 w3.5)       12.89 (h0.28 w3.7)
+IR14                        NaN                      NaN                      NaN
+IR16          9.89 (h0.56 w1.0)        9.89 (h0.37 w1.0)        9.89 (h0.47 w1.0)
+IR17                        NaN                      NaN                      NaN
+IR18         10.33 (h0.56 w3.5)       10.08 (h0.44 w2.5)       10.14 (h0.52 w2.8)
+IR19                        NaN                      NaN                      NaN
+IR21         10.18 (h0.37 w2.1)       10.24 (h0.34 w2.2)       10.21 (h0.36 w2.1)
+IR22          9.53 (h0.68 w1.8)        9.53 (h0.60 w1.9)        9.53 (h0.63 w1.9)
+IR23                        NaN                      NaN                      NaN
+IR24         10.31 (h0.27 w1.0)       10.26 (h0.34 w1.1)       10.26 (h0.30 w1.0)
+IR25         10.35 (h0.52 w1.7)       10.33 (h0.54 w1.5)       10.33 (h0.53 w1.6)
+all    mean of the peaks found: 10.37 / 10.18 / 10.43 Hz;  peaks found: 17 / 16 / 15;  SOLID peaks (not edge, not weak): 16 / 16 / 15 of 21 residents
+       mean of the SOLID peaks only: 10.41 / 10.18 / 10.43 Hz
+
+Beta PEAK OF EACH RESIDENT, WHOLE RECORDING (FOOOF, range 15-25 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+res                   MotorLeft               MotorRight              Motor (L+R)
+IR02                        NaN      22.35 (h0.09 w3.6)~                      NaN
+IR04         19.59 (h0.13 w5.1)       20.37 (h0.20 w4.8)       19.73 (h0.15 w5.3)
+IR05         20.93 (h0.10 w5.5)       22.84 (h0.13 w7.3)       22.27 (h0.12 w6.8)
+IR06        24.37 (h0.19 w8.0)*                      NaN      24.78 (h0.16 w8.2)*
+IR07         21.59 (h0.11 w6.4)       22.80 (h0.11 w5.3)       22.16 (h0.10 w6.1)
+IR08         20.51 (h0.22 w9.8)       18.49 (h0.17 w9.4)     15.82 (h0.17 w12.0)*
+IR09         17.23 (h0.22 w7.5)       18.26 (h0.32 w7.2)       17.13 (h0.28 w7.8)
+IR10         17.55 (h0.16 w3.4)       18.45 (h0.10 w4.0)       18.63 (h0.12 w4.5)
+IR11        19.75 (h0.07 w3.3)~      18.89 (h0.07 w6.7)~      19.81 (h0.07 w4.0)~
+IR12        23.82 (h0.04 w5.6)~                      NaN     24.22 (h0.05 w5.9)*~
+IR13         21.69 (h0.13 w6.4)       23.20 (h0.11 w7.9)       21.87 (h0.11 w8.5)
+IR14        24.71 (h0.55 w5.2)*       22.30 (h0.50 w4.7)       22.74 (h0.50 w4.6)
+IR16                        NaN                      NaN                      NaN
+IR17         18.83 (h0.16 w5.0)       18.45 (h0.13 w4.6)       18.68 (h0.15 w4.9)
+IR18                        NaN      17.59 (h0.11 w11.6)      19.23 (h0.12 w11.6)
+IR19        20.57 (h0.09 w3.8)~     24.43 (h0.09 w4.9)*~      19.73 (h0.08 w2.8)~
+IR21        15.98 (h0.31 w7.6)*      15.88 (h0.26 w8.2)*      15.92 (h0.28 w7.9)*
+IR22         18.83 (h0.21 w2.8)       18.57 (h0.15 w5.6)       18.19 (h0.18 w4.2)
+IR23        20.53 (h0.03 w3.0)~                      NaN      20.05 (h0.04 w3.0)~
+IR24         17.27 (h0.19 w9.2)       16.52 (h0.24 w9.3)       16.97 (h0.21 w9.3)
+IR25         20.52 (h0.15 w5.6)       21.23 (h0.15 w3.6)       21.00 (h0.15 w4.3)
+all    mean of the peaks found: 20.24 / 20.04 / 19.95 Hz;  peaks found: 18 / 17 / 19;  SOLID peaks (not edge, not weak): 11 / 13 / 12 of 21 residents
+       mean of the SOLID peaks only: 19.50 / 19.93 / 19.89 Hz
+
+RESIDENTS WITH A FOOOF PEAK IN THE WHOLE RECORDING (of 21):
+Alpha  MotorLeft: 17   
+       MotorRight: 16
+       Motor (L+R): 15
+Beta   MotorLeft: 18   
+       MotorRight: 17
+       Motor (L+R): 19
+FOOOF fit: median aperiodic exponent 1.00, median R^2 0.997
+
+RESIDENTS WITH A PEAK IN EACH REPETITION (any scenario), per band / ROI (of 21):
+repetition           1   2   3   4   5   6   7   8   9  10
+Alpha MotorLeft     20  19  19  19  20  18  16  16  12  12
+Alpha MotorRight    20  21  20  19  19  18  16  13  11  12
+Alpha Motor (L+R)   19  18  19  19  20  19  17  15  12  12
+Beta MotorLeft      21  21  21  20  20  21  17  15  12  11
+Beta MotorRight     21  21  21  20  21  21  18  16  14  12
+Beta Motor (L+R)    21  21  21  20  20  21  17  16  14  12
+
+FIRST vs LAST usable repetition, peak frequency (mean over scenarios, then over residents). Wilcoxon signed-rank, uncorrected.
+band     ROI            n     first      last         p
+Alpha    MotorLeft     19   10.62 Hz   10.80 Hz    0.4209
+Alpha    MotorRight    20   10.56 Hz   10.29 Hz    0.1454
+Alpha    Motor (L+R)   18   10.48 Hz   10.77 Hz    0.4204
+Beta     MotorLeft     21   20.06 Hz   19.67 Hz    0.1060
+Beta     MotorRight    21   20.48 Hz   20.10 Hz    0.2586
+Beta     Motor (L+R)   21   20.32 Hz   20.16 Hz    0.6143
+
+
+################ THE 3 SUCCESSFUL TRIALS OF EACH SCENARIO ################
+Repetitions with a value: 302
+  FOOOF done: IR02
+  FOOOF done: IR04
+  FOOOF done: IR05
+  FOOOF done: IR06
+  FOOOF done: IR07
+  FOOOF done: IR08
+  FOOOF done: IR09
+  FOOOF done: IR10
+  FOOOF done: IR11
+  FOOOF done: IR12
+  FOOOF done: IR13
+  FOOOF done: IR14
+  FOOOF done: IR16
+  FOOOF done: IR17
+  FOOOF done: IR18
+  FOOOF done: IR19
+  FOOOF done: IR21
+  FOOOF done: IR22
+  FOOOF done: IR23
+  FOOOF done: IR24
+  FOOOF done: IR25
+
+Alpha PEAK OF EACH RESIDENT, WHOLE RECORDING (FOOOF, range 8-15 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+res                   MotorLeft               MotorRight              Motor (L+R)
+IR02          9.43 (h0.59 w1.1)        9.04 (h0.47 w1.3)        9.24 (h0.51 w1.1)
+IR04         12.73 (h0.20 w4.2)       11.36 (h0.18 w1.0)       12.46 (h0.18 w3.9)
+IR05         10.41 (h0.27 w1.0)       10.40 (h0.28 w1.0)       10.40 (h0.27 w1.0)
+IR06          9.60 (h0.17 w1.0)        9.66 (h0.14 w1.0)        9.62 (h0.16 w1.0)
+IR07         11.38 (h0.22 w2.5)       11.41 (h0.14 w4.5)       12.16 (h0.17 w5.5)
+IR08          9.32 (h0.42 w2.1)        9.31 (h0.51 w1.0)        9.48 (h0.48 w2.2)
+IR09         11.23 (h0.44 w2.3)        9.07 (h0.55 w1.3)        9.10 (h0.48 w1.5)
+IR10                        NaN                      NaN                      NaN
+IR11         10.70 (h0.20 w2.6)       11.20 (h0.17 w4.2)       10.80 (h0.18 w3.2)
+IR12          9.21 (h0.14 w2.0)       8.98 (h0.11 w2.0)*        9.13 (h0.13 w2.1)
+IR13         12.15 (h0.35 w2.7)       11.92 (h0.17 w1.7)       12.04 (h0.25 w2.2)
+IR14         10.52 (h0.12 w1.3)                      NaN      10.56 (h0.09 w1.3)~
+IR16          9.89 (h0.57 w1.0)        9.89 (h0.39 w1.0)        9.89 (h0.49 w1.0)
+IR17                        NaN                      NaN                      NaN
+IR18         10.06 (h0.66 w2.8)       10.01 (h0.50 w2.5)       10.10 (h0.58 w2.7)
+IR19                        NaN                      NaN                      NaN
+IR21          9.99 (h0.37 w2.1)       10.18 (h0.36 w2.3)       10.19 (h0.37 w2.1)
+IR22          9.57 (h0.68 w1.8)        9.53 (h0.61 w1.9)        9.58 (h0.65 w1.8)
+IR23                        NaN                      NaN                      NaN
+IR24         10.35 (h0.34 w1.0)       10.25 (h0.40 w1.0)       10.35 (h0.34 w1.2)
+IR25         10.29 (h0.46 w1.7)       10.32 (h0.48 w1.5)       10.32 (h0.46 w1.6)
+all    mean of the peaks found: 10.40 / 10.16 / 10.32 Hz;  peaks found: 17 / 16 / 17;  SOLID peaks (not edge, not weak): 17 / 15 / 16 of 21 residents
+       mean of the SOLID peaks only: 10.40 / 10.24 / 10.30 Hz
+
+Beta PEAK OF EACH RESIDENT, WHOLE RECORDING (FOOOF, range 15-25 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+res                   MotorLeft               MotorRight              Motor (L+R)
+IR02       24.70 (h0.09 w6.3)*~                      NaN                      NaN
+IR04         19.12 (h0.13 w3.4)       20.03 (h0.20 w5.6)       19.42 (h0.14 w5.3)
+IR05         20.42 (h0.11 w4.6)       21.86 (h0.14 w4.5)       20.27 (h0.11 w1.0)
+IR06        24.35 (h0.18 w8.1)*                      NaN       22.16 (h0.13 w7.8)
+IR07       19.00 (h0.10 w10.1)~       22.75 (h0.12 w5.1)       22.34 (h0.11 w5.9)
+IR08         21.05 (h0.21 w8.8)      18.76 (h0.12 w10.8)      20.49 (h0.14 w10.3)
+IR09         17.11 (h0.21 w7.5)       18.61 (h0.31 w6.7)       17.08 (h0.26 w7.7)
+IR10         17.95 (h0.20 w2.5)       16.88 (h0.13 w1.0)       17.94 (h0.16 w3.7)
+IR11        19.70 (h0.06 w3.3)~     15.45 (h0.09 w1.1)*~      20.17 (h0.06 w3.5)~
+IR12                        NaN                      NaN      22.52 (h0.05 w4.6)~
+IR13         21.43 (h0.13 w5.3)      23.95 (h0.08 w7.1)~      22.71 (h0.09 w7.3)~
+IR14        24.47 (h0.56 w5.5)*       23.96 (h0.57 w5.8)       23.08 (h0.52 w4.8)
+IR16                        NaN                      NaN                      NaN
+IR17         18.86 (h0.16 w5.1)       18.25 (h0.13 w4.5)       18.78 (h0.14 w5.0)
+IR18        16.68 (h0.17 w12.0)      17.57 (h0.13 w11.6)      18.35 (h0.14 w11.8)
+IR19         20.32 (h0.10 w3.6)      22.94 (h0.10 w7.1)~      23.23 (h0.10 w7.4)~
+IR21        15.80 (h0.32 w4.7)*       18.64 (h0.19 w7.5)      15.92 (h0.29 w8.0)*
+IR22         18.28 (h0.20 w4.6)       19.32 (h0.13 w7.5)       18.23 (h0.18 w4.2)
+IR23                        NaN                      NaN     24.59 (h0.03 w8.0)*~
+IR24        17.78 (h0.17 w10.8)       16.35 (h0.25 w8.9)       16.58 (h0.20 w8.7)
+IR25         20.67 (h0.15 w6.7)       21.36 (h0.14 w4.2)       21.14 (h0.13 w5.0)
+all    mean of the peaks found: 19.87 / 19.79 / 20.26 Hz;  peaks found: 18 / 16 / 19;  SOLID peaks (not edge, not weak): 12 / 13 / 13 of 21 residents
+       mean of the SOLID peaks only: 19.14 / 19.56 / 19.68 Hz
+
+RESIDENTS WITH A FOOOF PEAK IN THE WHOLE RECORDING (of 21):
+Alpha  MotorLeft: 17   
+       MotorRight: 16
+       Motor (L+R): 17
+Beta   MotorLeft: 18   
+       MotorRight: 16
+       Motor (L+R): 19
+FOOOF fit: median aperiodic exponent 1.00, median R^2 0.996

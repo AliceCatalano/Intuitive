@@ -1,0 +1,297 @@
+  [residents first/last] band 1: outlier removed (> 3 SD from the group mean): IR14
+Loaded: 2 bands, 2 ROIs, 21 residents, 6 scenarios, 10 repetitions (max)
+
+Beta: first->last repetition used (rows = residents, columns = scenarios). * = differs from the first/last PERFORMED rep
+IR            Sc1        Sc2        Sc3        Sc4        Sc5        Sc6
+IR02        2->4*      1->3      1->10       1->6       1->6       1->5*
+IR04        2->6       1->5       1->3       1->3       1->3       1->9 
+IR05        1->5*     1->10      1->10       1->3       1->3       1->5 
+IR06        1->6       1->3       1->9       1->3       1->6       1->4 
+IR07        1->4       2->4*     1->10       1->5       1->3      2->10 
+IR08        2->6*     1->10      1->10       1->5       1->3       1->3 
+IR09        1->4       1->3      1->10       1->3       1->5       1->3 
+IR10       1->10      1->10      1->10      1->10       1->3       1->3 
+IR11        1->5       1->3       1->4       1->3       1->9       1->5 
+IR12        1->7       1->3      1->10       1->4       1->8       1->3 
+IR13       2->10*      1->3       1->3       1->3       1->5       1->4 
+IR14            -          -          -          -          -          -
+IR16        1->6       1->3       1->3       1->3       1->2*      1->3 
+IR17        1->6       1->3           -      1->3       1->3       1->3 
+IR18       4->10*      1->8       2->9       1->4       1->4       1->4 
+IR19       1->10       1->6       1->3      1->10       1->4      1->10 
+IR21        1->3       1->8       2->7*      1->3       1->4       1->4 
+IR22        1->7       1->5       1->3       1->3       1->3       1->7 
+IR23        2->5       1->8       1->3       1->8       1->6       1->8 
+IR24       2->10*      1->3       1->3       1->5       1->9       1->3 
+IR25       2->10      1->10       1->6       1->4       1->5       1->3 
+
+Alpha: first->last repetition used (rows = residents, columns = scenarios). * = differs from the first/last PERFORMED rep
+IR            Sc1        Sc2        Sc3        Sc4        Sc5        Sc6
+IR02        2->4*      1->3      1->10       1->6       1->6       1->5*
+IR04        2->6       1->5       1->3       1->3       1->3       1->9 
+IR05        1->5*     1->10      1->10       1->3       1->3       1->5 
+IR06        1->6       1->3       1->9       1->3       1->6       1->4 
+IR07        1->4       2->4*     1->10       1->5       1->3      2->10 
+IR08        2->6*     1->10      1->10       1->5       1->3       1->3 
+IR09        1->4       1->3      1->10       1->3       1->5       1->3 
+IR10       1->10      1->10      1->10      1->10       1->3       1->3 
+IR11        1->5       1->3       1->4       1->3       1->9       1->5 
+IR12        1->7       1->3      1->10       1->4       1->8       1->3 
+IR13       2->10*      1->3       1->3       1->3       1->5       1->4 
+IR14        1->3       1->5*     1->10       1->3       1->3       1->5 
+IR16        1->6       1->3       1->3       1->3       1->2*      1->3 
+IR17        1->6       1->3           -      1->3       1->3       1->3 
+IR18       4->10*      1->8       2->9       1->4       1->4       1->4 
+IR19       1->10       1->6       1->3      1->10       1->4      1->10 
+IR21        1->3       1->8       2->7*      1->3       1->4       1->4 
+IR22        1->7       1->5       1->3       1->3       1->3       1->7 
+IR23        2->5       1->8       1->3       1->8       1->6       1->8 
+IR24       2->10*      1->3       1->3       1->5       1->9       1->3 
+IR25       2->10      1->10       1->6       1->4       1->5       1->3 
+
+OUTLIERS (rule: > 3 SD from the group mean of the subjects' mean modulation; see claude_drop_outliers.m)
+  Beta   -> removed: IR14
+           IR14 mean modulation = NaN   (all residents: median 1.197)
+  Alpha  -> no outliers
+[Warning: MATLAB has disabled some advanced
+graphics rendering features by switching to
+software OpenGL. For more information, click
+<a href="matlab:opengl('problems')">here</a>.] 
+
+================ n = residents in each panel (and in each mean) ================
+
+Beta   (analysable residents: 21, outliers removed: 1)
+ROI              Sc1   Sc2   Sc3   Sc4   Sc5   Sc6
+Motor             20    20    19    20    20    20
+Frontal           20    20    19    20    20    20
+
+Alpha   (analysable residents: 21, outliers removed: 0)
+ROI              Sc1   Sc2   Sc3   Sc4   Sc5   Sc6
+Motor             21    21    20    21    21    21
+Frontal           21    21    20    21    21    21
+
+================ residents LEFT OUT of each scenario and why ================
+
+Beta
+  Sc1: IR14 (outlier)
+  Sc2: IR14 (outlier)
+  Sc3: IR14 (outlier); IR17 (3 performed, only 1 with a value)
+  Sc4: IR14 (outlier)
+  Sc5: IR14 (outlier)
+  Sc6: IR14 (outlier)
+
+Alpha
+  Sc1: nobody left out
+  Sc2: nobody left out
+  Sc3: IR17 (3 performed, only 1 with a value)
+  Sc4: nobody left out
+  Sc5: nobody left out
+  Sc6: nobody left out
+
+================ SUBSTITUTIONS (first/last rep used is not the first/last performed one) ================
+  Beta  Sc1 IR02: performed 1..4, used first = rep 2, last = rep 4
+  Beta  Sc1 IR05: performed 1..6, used first = rep 1, last = rep 5
+  Beta  Sc1 IR08: performed 1..6, used first = rep 2, last = rep 6
+  Beta  Sc1 IR13: performed 1..10, used first = rep 2, last = rep 10
+  Beta  Sc1 IR18: performed 2..10, used first = rep 4, last = rep 10
+  Beta  Sc1 IR24: performed 1..10, used first = rep 2, last = rep 10
+  Beta  Sc2 IR07: performed 1..4, used first = rep 2, last = rep 4
+  Beta  Sc3 IR21: performed 1..7, used first = rep 2, last = rep 7
+  Beta  Sc5 IR16: performed 1..3, used first = rep 1, last = rep 2
+  Beta  Sc6 IR02: performed 1..7, used first = rep 1, last = rep 5
+  Alpha Sc1 IR02: performed 1..4, used first = rep 2, last = rep 4
+  Alpha Sc1 IR05: performed 1..6, used first = rep 1, last = rep 5
+  Alpha Sc1 IR08: performed 1..6, used first = rep 2, last = rep 6
+  Alpha Sc1 IR13: performed 1..10, used first = rep 2, last = rep 10
+  Alpha Sc1 IR18: performed 2..10, used first = rep 4, last = rep 10
+  Alpha Sc1 IR24: performed 1..10, used first = rep 2, last = rep 10
+  Alpha Sc2 IR07: performed 1..4, used first = rep 2, last = rep 4
+  Alpha Sc2 IR14: performed 1..6, used first = rep 1, last = rep 5
+  Alpha Sc3 IR21: performed 1..7, used first = rep 2, last = rep 7
+  Alpha Sc5 IR16: performed 1..3, used first = rep 1, last = rep 2
+  Alpha Sc6 IR02: performed 1..7, used first = rep 1, last = rep 5
+
+
+############ PART A: first vs last trial ############
+Change = last - first. "+" means higher in last.
+
+Normality (Shapiro-Wilk on the paired differences): 9 of 28 sets are NOT normal (p < 0.05)
+  -> ALL tests below use the Wilcoxon signed-rank test
+  Non-normal pooled sets: Beta Motor (p=0.018)  Alpha Motor (p=0.022)  
+
+(a) POOLED over scenarios, one pair per resident (Holm over 4 tests)
+band   ROI             n   mean+-SD first    mean+-SD last  ShapiroP         p    p Holm
+Beta   Motor          20     1.048+-0.395     1.059+-0.331     0.018    0.2180    0.6539 
+Beta   Frontal        20     1.400+-0.428     1.460+-0.415     0.097    0.0251    0.1004 
+Alpha  Motor          21     2.893+-1.165     2.924+-1.192     0.022    0.9584    1.0000 
+Alpha  Frontal        21     4.330+-2.002     4.320+-1.744     0.551    0.9308    1.0000 
+
+(b) PER SCENARIO (Wilcoxon). Entry = n, sign of the change, raw p; * = Holm p < 0.05 over the 6 scenarios
+band   ROI                        Sc1               Sc2               Sc3               Sc4               Sc5               Sc6
+Beta   Motor             n=20 -1.000       n=20 -0.654       n=19 +0.445       n=20 +0.135       n=20 +0.823       n=20 -0.575 
+Beta   Frontal           n=20 -0.204       n=20 +0.940       n=19 +0.601       n=20 +0.040       n=20 -0.823       n=20 +0.126 
+Alpha  Motor             n=21 -0.092       n=21 +0.159       n=20 +0.067       n=21 +0.639       n=21 +0.455       n=21 -0.131 
+Alpha  Frontal           n=21 -0.205       n=21 -0.476       n=20 +0.052       n=21 -0.520       n=21 +0.217       n=21 -0.848 
+
+================ Beta: trial (first/last) x suture point, per scenario | mode = complete ================
+
+--- Motor ---
+Sc1: n = 20   | left out: IR14 (outlier (> 3 SD))
+     mean first = 1.07, mean last = 1.05 | Trial: F = 0.12, p = 0.7285 | Point: F = 2.35, p = 0.1072 | Trial x Point: F = 0.34, p = 0.7303 | 
+     Shapiro p of (last - first) at points 1-4: [0.028 0.338 0.35 0.443]
+Sc2: n = 19   | left out: IR14 (outlier (> 3 SD)); IR24 (3 performed, only 1 with all 4 points)
+     mean first = 1.03, mean last = 1.01 | Trial: F = 0.02, p = 0.8799 | Point: F = 3.54, p = 0.0328 | Trial x Point: F = 0.88, p = 0.4393 | 
+     Shapiro p of (last - first) at points 1-4: [0.021 0.271 0.01 0.024]
+Sc3: n = 18   | left out: IR14 (outlier (> 3 SD)); IR17 (3 performed, only 1 with all 4 points); IR24 (3 performed, only 1 with all 4 points)
+     mean first = 0.89, mean last = 0.92 | Trial: F = 0.55, p = 0.4696 | Point: F = 2.17, p = 0.1160 | Trial x Point: F = 1.32, p = 0.2804 | 
+     Shapiro p of (last - first) at points 1-4: [0.008 0.997 0.511 0.988]
+Sc4: n = 20   | left out: IR14 (outlier (> 3 SD))
+     mean first = 1.09, mean last = 1.22 | Trial: F = 1.45, p = 0.2429 | Point: F = 0.64, p = 0.5200 | Trial x Point: F = 0.63, p = 0.5135 | 
+     Shapiro p of (last - first) at points 1-4: [0.009 0.396 0.075 0]
+Sc5: n = 20   | left out: IR14 (outlier (> 3 SD))
+     mean first = 1.10, mean last = 1.12 | Trial: F = 0.02, p = 0.8761 | Point: F = 2.65, p = 0.1100 | Trial x Point: F = 0.65, p = 0.4703 | 
+     Shapiro p of (last - first) at points 1-4: [0.092 0.003 0.069 0]
+Sc6: n = 19   | left out: IR12 (3 performed, only 1 with all 4 points); IR14 (outlier (> 3 SD))
+     mean first = 1.16, mean last = 1.05 | Trial: F = 1.43, p = 0.2478 | Point: F = 0.71, p = 0.5166 | Trial x Point: F = 2.39, p = 0.1080 | 
+     Shapiro p of (last - first) at points 1-4: [0.066 0 0.504 0.038]
+
+--- Frontal ---
+Sc1: n = 20   | left out: IR14 (outlier (> 3 SD))
+     mean first = 1.46, mean last = 1.41 | Trial: F = 0.50, p = 0.4889 | Point: F = 5.04, p = 0.0077 | Trial x Point: F = 0.45, p = 0.6999 | 
+     Shapiro p of (last - first) at points 1-4: [0.942 0.551 0.965 0.064]
+Sc2: n = 19   | left out: IR14 (outlier (> 3 SD)); IR24 (3 performed, only 1 with all 4 points)
+     mean first = 1.30, mean last = 1.30 | Trial: F = 0.00, p = 0.9592 | Point: F = 4.07, p = 0.0153 | Trial x Point: F = 0.25, p = 0.8128 | 
+     Shapiro p of (last - first) at points 1-4: [0.034 0.883 0.609 0.507]
+Sc3: n = 18   | left out: IR14 (outlier (> 3 SD)); IR17 (3 performed, only 1 with all 4 points); IR24 (3 performed, only 1 with all 4 points)
+     mean first = 1.35, mean last = 1.36 | Trial: F = 0.01, p = 0.9299 | Point: F = 1.73, p = 0.1922 | Trial x Point: F = 0.92, p = 0.4241 | 
+     Shapiro p of (last - first) at points 1-4: [0.184 0.919 0.004 0.304]
+Sc4: n = 20   | left out: IR14 (outlier (> 3 SD))
+     mean first = 1.54, mean last = 1.80 | Trial: F = 3.74, p = 0.0680 | Point: F = 0.26, p = 0.7673 | Trial x Point: F = 0.26, p = 0.8092 | 
+     Shapiro p of (last - first) at points 1-4: [0.025 0.649 0.126 0.002]
+Sc5: n = 20   | left out: IR14 (outlier (> 3 SD))
+     mean first = 1.42, mean last = 1.41 | Trial: F = 0.01, p = 0.9231 | Point: F = 0.49, p = 0.6572 | Trial x Point: F = 0.95, p = 0.4021 | 
+     Shapiro p of (last - first) at points 1-4: [0.452 0.903 0.054 0.063]
+Sc6: n = 19   | left out: IR12 (3 performed, only 1 with all 4 points); IR14 (outlier (> 3 SD))
+     mean first = 1.35, mean last = 1.48 | Trial: F = 1.32, p = 0.2658 | Point: F = 0.47, p = 0.6710 | Trial x Point: F = 1.16, p = 0.3244 | 
+     Shapiro p of (last - first) at points 1-4: [0.036 0.051 0.036 0.002]
+
+Beta: Holm over 36 tests (3 effects x ROIs x scenarios). Raw p < 0.05 shown:
+   Motor    Sc2 n=19  Point        F =  3.54  p = 0.0328  Holm p = 1.000
+   Frontal  Sc1 n=20  Point        F =  5.04  p = 0.0077  Holm p = 0.276
+   Frontal  Sc2 n=19  Point        F =  4.07  p = 0.0153  Holm p = 0.536
+
+================ Alpha: trial (first/last) x suture point, per scenario | mode = complete ================
+
+--- Motor ---
+Sc1: n = 21
+     mean first = 3.06, mean last = 2.77 | Trial: F = 3.23, p = 0.0873 | Point: F = 1.01, p = 0.3684 | Trial x Point: F = 0.34, p = 0.7625 | 
+     Shapiro p of (last - first) at points 1-4: [0.462 0.088 0.038 0.297]
+Sc2: n = 20   | left out: IR24 (3 performed, only 1 with all 4 points)
+     mean first = 2.50, mean last = 2.82 | Trial: F = 2.67, p = 0.1190 | Point: F = 1.34, p = 0.2747 | Trial x Point: F = 0.69, p = 0.5266 | 
+     Shapiro p of (last - first) at points 1-4: [0.206 0.058 0 0]
+Sc3: n = 19   | left out: IR17 (3 performed, only 1 with all 4 points); IR24 (3 performed, only 1 with all 4 points)
+     mean first = 2.73, mean last = 2.98 | Trial: F = 0.52, p = 0.4796 | Point: F = 1.28, p = 0.2918 | Trial x Point: F = 2.61, p = 0.0761 | 
+     Shapiro p of (last - first) at points 1-4: [0.048 0 0 0.088]
+Sc4: n = 21
+     mean first = 3.05, mean last = 3.19 | Trial: F = 0.35, p = 0.5588 | Point: F = 2.17, p = 0.1378 | Trial x Point: F = 0.67, p = 0.5389 | 
+     Shapiro p of (last - first) at points 1-4: [0.664 0.879 0.177 0.017]
+Sc5: n = 21
+     mean first = 2.83, mean last = 3.21 | Trial: F = 1.74, p = 0.2022 | Point: F = 1.79, p = 0.1733 | Trial x Point: F = 2.51, p = 0.0936 | 
+     Shapiro p of (last - first) at points 1-4: [0.101 0.007 0.021 0.283]
+Sc6: n = 20   | left out: IR12 (3 performed, only 1 with all 4 points)
+     mean first = 3.40, mean last = 2.75 | Trial: F = 2.92, p = 0.1038 | Point: F = 0.30, p = 0.7674 | Trial x Point: F = 0.14, p = 0.9055 | 
+     Shapiro p of (last - first) at points 1-4: [0.081 0.189 0.001 0.023]
+
+--- Frontal ---
+Sc1: n = 21
+     mean first = 5.01, mean last = 4.44 | Trial: F = 2.22, p = 0.1520 | Point: F = 1.03, p = 0.3863 | Trial x Point: F = 1.05, p = 0.3586 | 
+     Shapiro p of (last - first) at points 1-4: [0.086 0 0.166 0.021]
+Sc2: n = 20   | left out: IR24 (3 performed, only 1 with all 4 points)
+     mean first = 4.08, mean last = 3.92 | Trial: F = 0.21, p = 0.6524 | Point: F = 1.35, p = 0.2721 | Trial x Point: F = 1.18, p = 0.3214 | 
+     Shapiro p of (last - first) at points 1-4: [0.137 0.002 0.701 0]
+Sc3: n = 19   | left out: IR17 (3 performed, only 1 with all 4 points); IR24 (3 performed, only 1 with all 4 points)
+     mean first = 4.12, mean last = 4.55 | Trial: F = 1.28, p = 0.2727 | Point: F = 1.18, p = 0.3231 | Trial x Point: F = 1.15, p = 0.3316 | 
+     Shapiro p of (last - first) at points 1-4: [0.063 0.221 0.016 0.472]
+Sc4: n = 21
+     mean first = 4.46, mean last = 4.36 | Trial: F = 0.08, p = 0.7743 | Point: F = 1.01, p = 0.3870 | Trial x Point: F = 3.80, p = 0.0236 | 
+     Shapiro p of (last - first) at points 1-4: [0.1 0.1 0.021 0.06]
+Sc5: n = 21
+     mean first = 4.53, mean last = 4.81 | Trial: F = 0.42, p = 0.5267 | Point: F = 0.61, p = 0.5328 | Trial x Point: F = 1.98, p = 0.1423 | 
+     Shapiro p of (last - first) at points 1-4: [0.113 0.387 0.007 0.01]
+Sc6: n = 20   | left out: IR12 (3 performed, only 1 with all 4 points)
+     mean first = 4.32, mean last = 4.05 | Trial: F = 0.36, p = 0.5568 | Point: F = 1.42, p = 0.2540 | Trial x Point: F = 3.05, p = 0.0485 | 
+     Shapiro p of (last - first) at points 1-4: [0 0.439 0.372 0.911]
+
+Alpha: Holm over 36 tests (3 effects x ROIs x scenarios). Raw p < 0.05 shown:
+   Frontal  Sc4 n=21  Trial x Point F =  3.80  p = 0.0236  Holm p = 0.851
+   Frontal  Sc6 n=20  Trial x Point F =  3.05  p = 0.0485  Holm p = 1.000
+
+--- Modulation | Beta Motor | 19 residents with all 6 scenarios x first/last (of 21 with any data) ---
+    not in the ANOVA (incomplete): IR14, IR17
+    Scenario               F(5,90) =   1.97 | p = 0.0906 | partial eta^2 = 0.099 | Mauchly W=0.257 (p=0.081), GG eps=0.68
+    Repetition             F(1,18) =   0.33 | p = 0.5746 | partial eta^2 = 0.018 | sphericity not applicable (2 levels)
+    Scenario x Repetition  F(5,90) =   1.30 | p = 0.2726 | partial eta^2 = 0.067 | Mauchly W=0.261 (p=0.086), GG eps=0.67
+
+--- Modulation | Beta Frontal | 19 residents with all 6 scenarios x first/last (of 21 with any data) ---
+    not in the ANOVA (incomplete): IR14, IR17
+    Scenario               F(5,90) =   3.43 | p = 0.0070 | partial eta^2 = 0.160 | Mauchly W=0.526 (p=0.737), GG eps=0.80
+    Repetition             F(1,18) =   4.68 | p = 0.0443 | partial eta^2 = 0.206 | sphericity not applicable (2 levels)
+    Scenario x Repetition  F(5,90) =   1.68 | p = 0.1483 | partial eta^2 = 0.085 | Mauchly W=0.362 (p=0.293), GG eps=0.76
+    post hoc scenario pairs (Holm, 15 pairs): none significant
+    post hoc last - first within scenario (Holm, 6 tests): none significant
+
+--- Modulation | Alpha Motor | 20 residents with all 6 scenarios x first/last (of 21 with any data) ---
+    not in the ANOVA (incomplete): IR17
+    Scenario               F(5,95) =   1.14 | p = 0.3447 | partial eta^2 = 0.057 | Mauchly W=0.519 (p=0.669), GG eps=0.82
+    Repetition             F(1,19) =   0.20 | p = 0.6625 | partial eta^2 = 0.010 | sphericity not applicable (2 levels)
+    Scenario x Repetition  F(5,95) =   2.44 | p = 0.0659 (GG) | partial eta^2 = 0.114 | Mauchly W=0.184 (p=0.010), GG eps=0.67 -> GG corrected
+
+--- Modulation | Alpha Frontal | 20 residents with all 6 scenarios x first/last (of 21 with any data) ---
+    not in the ANOVA (incomplete): IR17
+    Scenario               F(5,95) =   1.47 | p = 0.2262 (GG) | partial eta^2 = 0.072 | Mauchly W=0.203 (p=0.018), GG eps=0.70 -> GG corrected
+    Repetition             F(1,19) =   0.01 | p = 0.9388 | partial eta^2 = 0.000 | sphericity not applicable (2 levels)
+    Scenario x Repetition  F(5,95) =   1.83 | p = 0.1143 | partial eta^2 = 0.088 | Mauchly W=0.270 (p=0.071), GG eps=0.69
+
+=== rmANOVA summary: p used (Greenhouse-Geisser if Mauchly significant) and Holm p over the 4 band x ROI tests ===
+
+--- effect: Scenario ---
+Beta   Motor        n=19 | p=0.0906 | p(Holm)=0.2718 
+Beta   Frontal      n=19 | p=0.0070 | p(Holm)=0.0282 <-- significant
+Alpha  Motor        n=20 | p=0.3447 | p(Holm)=0.4525 
+Alpha  Frontal      n=20 | p=0.2262 | p(Holm)=0.4525 
+
+--- effect: Repetition ---
+Beta   Motor        n=19 | p=0.5746 | p(Holm)=1.0000 
+Beta   Frontal      n=19 | p=0.0443 | p(Holm)=0.1772 
+Alpha  Motor        n=20 | p=0.6625 | p(Holm)=1.0000 
+Alpha  Frontal      n=20 | p=0.9388 | p(Holm)=1.0000 
+
+--- effect: Scenario x Repetition ---
+Beta   Motor        n=19 | p=0.2726 | p(Holm)=0.3429 
+Beta   Frontal      n=19 | p=0.1483 | p(Holm)=0.3429 
+Alpha  Motor        n=20 | p=0.0659 | p(Holm)=0.2635 
+Alpha  Frontal      n=20 | p=0.1143 | p(Holm)=0.3429 
+
+
+############ MIXED MODEL, Modulation, PART A: first vs last trial: value ~ scenario * condition + (1|resident), condition = first / last ############
+Beta  Motor       20 residents, 238 obs | mean change last-first +0.011 (n pairs 119) | Scen F(5,218.1)=2.54 p=0.0292 | Cond F(1,218.0)=0.11 p=0.7367 | Scen*Cond F(5,218.0)=0.87 p=0.4990 |
+Beta  Frontal     20 residents, 238 obs | mean change last-first +0.060 (n pairs 119) | Scen F(5,218.1)=4.44 p=0.0007 | Cond F(1,218.0)=1.93 p=0.1662 | Scen*Cond F(5,218.0)=1.63 p=0.1536 |
+Alpha Motor       21 residents, 250 obs | mean change last-first +0.033 (n pairs 125) | Scen F(5,229.1)=1.28 p=0.2717 | Cond F(1,229.0)=0.10 p=0.7483 | Scen*Cond F(5,229.0)=2.49 p=0.0318 |
+Alpha Frontal     21 residents, 250 obs | mean change last-first -0.006 (n pairs 125) | Scen F(5,229.0)=1.68 p=0.1415 | Cond F(1,229.0)=0.00 p=0.9905 | Scen*Cond F(5,229.0)=1.56 p=0.1716 |
+
+Mixed model, PART A: first vs last trial: p and Holm p over the 4 band x ROI tests of each effect
+--- effect: Scenario ---
+Beta  Motor        20 residents | p=0.0292 | p(Holm)=0.0876 
+Beta  Frontal      20 residents | p=0.0007 | p(Holm)=0.0029 <-- significant
+Alpha Motor        21 residents | p=0.2717 | p(Holm)=0.2829 
+Alpha Frontal      21 residents | p=0.1415 | p(Holm)=0.2829 
+--- effect: Condition ---
+Beta  Motor        20 residents | p=0.7367 | p(Holm)=1.0000 
+Beta  Frontal      20 residents | p=0.1662 | p(Holm)=0.6647 
+Alpha Motor        21 residents | p=0.7483 | p(Holm)=1.0000 
+Alpha Frontal      21 residents | p=0.9905 | p(Holm)=1.0000 
+--- effect: Scenario x Condition ---
+Beta  Motor        20 residents | p=0.4990 | p(Holm)=0.4990 
+Beta  Frontal      20 residents | p=0.1536 | p(Holm)=0.4609 
+Alpha Motor        21 residents | p=0.0318 | p(Holm)=0.1273 
+Alpha Frontal      21 residents | p=0.1716 | p(Holm)=0.4609 

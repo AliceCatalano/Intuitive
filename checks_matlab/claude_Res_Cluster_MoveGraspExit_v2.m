@@ -16,7 +16,7 @@
 %         valid and grasp -> exit >= 5 s.
 % Value of a resident and channel = mean over its used points in each scene, then mean over its scenes.
 % Test  : same as Task_Res_ClusterFirstLast.m / the experts: paired t (depsamplesT), montecarlo, cluster over neighbouring channels
-%         (distance 1, at least 2 channels), clusteralpha 0.05, maxsum, two-sided, alpha 0.05, 100000 permutations.
+%         (distance 0.8, at least 2 channels), clusteralpha 0.05, maxsum, two-sided, alpha 0.05, 100000 permutations.
 %         One test per band (Theta 4-8, Alpha 8-15, Beta 15-25 Hz) and per comparison.
 % Output: DataStructures/Res_Cluster_MoveGraspExit_sharedM.mat ; figure in DataStructures/Figures_IR_Topo/
 %         rows = comparisons, columns = bands, t-map, black dots = channels of the significant clusters (p < 0.05)
@@ -135,7 +135,7 @@ MOVE = 2;
 
 cfg_n = [];
 cfg_n.method        = 'distance';
-cfg_n.neighbourdist = 1;
+cfg_n.neighbourdist = 0.8;
 
 Results = struct();
 tmap = nan(2, nB, nCh);

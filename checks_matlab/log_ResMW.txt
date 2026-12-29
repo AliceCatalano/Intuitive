@@ -1,0 +1,153 @@
+ claude_Res_MovementWindow;
+-------------------------------------------------------------------------------------------
+FieldTrip is developed by members and collaborators of the Donders Institute for Brain,
+Cognition and Behaviour at Radboud University, Nijmegen, the Netherlands.
+
+                          --------------------------
+                        /                            \
+                     ------------------------------------
+                    /                                    \
+          -------------------------------------------------
+         /                            /\/\/\/\/\ 
+         ---------------------------------------------------
+                  |        F  i  e  l  d  T  r  i  p       |
+                  ------------------------------------------
+                   \                                      /
+                     ------------------------------------
+                          \            /
+                            ----------
+
+Please cite the FieldTrip reference paper when you have used FieldTrip in your study.
+Robert Oostenveld, Pascal Fries, Eric Maris, and Jan-Mathijs Schoffelen. FieldTrip: Open
+Source Software for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological Data.
+Computational Intelligence and Neuroscience, vol. 2011, Article ID 156869, 9 pages, 2011.
+doi:10.1155/2011/156869.
+-------------------------------------------------------------------------------------------
+[Warning: colordef will be removed in a future release.] 
+eeglab: options file is ~/eeg_options.m
+Retrieving plugin versions from server...
+Retrieving download statistics...
+EEGLAB: adding "EEG-BIDS" v? (see >> help eegplugin_eegbids) - new version 10.5 available
+EEGLAB: adding "ICLabel" v? (see >> help eegplugin_iclabel) - new version 1.7 available (critical bug fix)
+EEGLAB: adding "bva-io" v1.75 (see >> help eegplugin_bva_io)
+EEGLAB: adding "clean_rawdata" v? (see >> help eegplugin_clean_rawdata) - new version 2.12 available
+EEGLAB: adding "dipfit" v? (see >> help eegplugin_dipfit) - new version 5.6 available
+EEGLAB: adding "firfilt" v? (see >> help eegplugin_firfilt) - new version 2.8 available
+pop_loadset(): loading file /home/acatalano/Desktop/Intuitive/IR06_EO_downS_filt.set ...
+
+=== repetitions used: only the successful ones (CSV) ===
+Movement window 4.0 s, anchor end: a point needs grasp -> exit >= 5.0 s
+
+Points used per resident and scenario (successful reps with all three windows, long enough) | in brackets: dropped for being too short
+subj          Sc1        Sc2        Sc3        Sc4        Sc5        Sc6
+IR02       9 ( 3)    10 ( 2)     0 ( 0)    11 ( 1)    10 ( 2)     3 ( 1)
+IR04      10 ( 2)    12 ( 0)     7 ( 5)    11 ( 1)    12 ( 0)    11 ( 1)
+IR05       6 ( 2)    10 ( 2)     0 ( 0)     9 ( 3)    10 ( 1)    10 ( 0)
+IR06       9 ( 3)    11 ( 1)    12 ( 0)    12 ( 0)    12 ( 0)    11 ( 1)
+IR07      10 ( 1)    11 ( 1)     0 ( 0)     9 ( 3)     7 ( 5)     0 ( 0)
+IR08      12 ( 0)     0 ( 0)     0 ( 0)    10 ( 0)    11 ( 0)    12 ( 0)
+IR09       8 ( 3)     6 ( 6)     0 ( 0)    11 ( 1)     8 ( 3)    11 ( 1)
+IR10       0 ( 0)     0 ( 0)     0 ( 0)     0 ( 0)     9 ( 3)    11 ( 1)
+IR11      11 ( 1)    12 ( 0)    10 ( 1)    11 ( 1)    12 ( 0)    11 ( 1)
+IR12       8 ( 4)    11 ( 0)     0 ( 0)     8 ( 4)    11 ( 0)    10 ( 0)
+IR13      12 ( 0)    12 ( 0)    11 ( 1)    12 ( 0)    11 ( 0)    12 ( 0)
+IR14      10 ( 1)     5 ( 2)     0 ( 0)    10 ( 2)     8 ( 4)     8 ( 4)
+IR16      11 ( 0)    12 ( 0)    12 ( 0)    12 ( 0)     8 ( 0)    12 ( 0)
+IR17       7 ( 5)     5 ( 7)     3 ( 1)     8 ( 4)     6 ( 6)     8 ( 3)
+IR18       0 ( 0)    12 ( 0)    11 ( 1)    11 ( 1)    11 ( 1)    12 ( 0)
+IR19       9 ( 0)    11 ( 0)    11 ( 0)     0 ( 0)    12 ( 0)     0 ( 0)
+IR21      12 ( 0)    12 ( 0)    12 ( 0)    12 ( 0)    12 ( 0)    12 ( 0)
+IR22       6 ( 6)    10 ( 2)     8 ( 4)    10 ( 2)     8 ( 4)    10 ( 2)
+IR23      12 ( 0)    11 ( 1)    11 ( 1)    10 ( 2)     7 ( 2)    11 ( 1)
+IR24       0 ( 0)     4 ( 6)     5 ( 5)    10 ( 2)    10 ( 2)    12 ( 0)
+IR25       0 ( 0)     0 ( 0)     6 ( 5)     7 ( 5)    10 ( 2)     7 ( 5)
+Total used 1051 | too short 173 | successful with all windows 1224
+  [movement vs grasp window] no outlier subjects (> 3 SD)
+  [movement vs exit window] no outlier subjects (> 3 SD)
+
+================ modulation in dB per scenario: mean over residents [n] and Holm p (Wilcoxon vs 0, Holm over 72 tests) ================
+
+--- movement vs grasp window ---
+ROI      band                       Sc1                     Sc2                     Sc3                     Sc4                     Sc5                     Sc6
+Motor    Theta        0.23 [17] p=1.000       0.26 [18] p=1.000       0.39 [13] p=0.443       0.33 [19] p=0.393       0.30 [21] p=0.460       0.42 [19] p=0.882
+Motor    Alpha        0.44 [17] p=0.255       0.48 [18] p=0.542       0.51 [13] p=0.156       0.27 [19] p=1.000       0.55 [21] p=0.056       0.57 [19] p=0.051
+Motor    Beta         0.39 [17] p=0.291       0.35 [18] p=1.000       0.23 [13] p=1.000       0.24 [19] p=1.000       0.38 [21] p=0.916       0.29 [19] p=0.551
+Frontal  Theta        0.43 [17] p=1.000       0.38 [18] p=0.826       0.67 [13] p=0.354       0.62 [19] p=0.076       0.62 [21] p=0.205       0.80 [19] p=0.058
+Frontal  Alpha        0.55 [17] p=0.504       0.56 [18] p=0.455       0.88 [13] p=0.156       0.65 [19] p=0.033       0.73 [21] p=0.077       0.73 [19] p=0.084
+Frontal  Beta         0.43 [17] p=0.078       0.24 [18] p=1.000       0.29 [13] p=1.000       0.44 [19] p=0.354       0.48 [21] p=0.500       0.30 [19] p=0.826
+
+--- movement vs exit window ---
+ROI      band                       Sc1                     Sc2                     Sc3                     Sc4                     Sc5                     Sc6
+Motor    Theta       -0.01 [17] p=1.000       0.02 [18] p=1.000       0.16 [13] p=1.000      -0.03 [19] p=1.000      -0.13 [21] p=1.000       0.06 [19] p=1.000
+Motor    Alpha        0.18 [17] p=1.000      -0.03 [18] p=1.000       0.15 [13] p=1.000      -0.02 [19] p=1.000      -0.05 [21] p=1.000       0.09 [19] p=1.000
+Motor    Beta         0.28 [17] p=0.709       0.07 [18] p=1.000       0.23 [13] p=1.000       0.08 [19] p=1.000       0.14 [21] p=1.000       0.06 [19] p=1.000
+Frontal  Theta       -0.06 [17] p=1.000       0.02 [18] p=1.000       0.35 [13] p=1.000      -0.02 [19] p=1.000      -0.01 [21] p=1.000       0.04 [19] p=1.000
+Frontal  Alpha        0.17 [17] p=1.000       0.11 [18] p=1.000       0.44 [13] p=1.000       0.02 [19] p=1.000      -0.02 [21] p=1.000      -0.01 [19] p=1.000
+Frontal  Beta         0.54 [17] p=0.331       0.21 [18] p=1.000       0.27 [13] p=1.000       0.28 [19] p=1.000       0.14 [21] p=1.000       0.22 [19] p=1.000
+
+================ across scenarios: rmANOVA (Greenhouse-Geisser) and Friedman, Holm over the 8 families ================
+
+--- movement vs grasp window ---
+ROI      band      n        F   p(GG) Holm Friedman Holm
+Motor    Theta     9     1.61        1.000        0.995
+Motor    Alpha     9     1.20        1.000        1.000
+Motor    Beta      9     0.72        1.000        1.000
+Frontal  Theta     9     1.60        1.000        1.000
+Frontal  Alpha     9     1.34        1.000        1.000
+Frontal  Beta      9     0.78        1.000        1.000
+
+--- movement vs exit window ---
+ROI      band      n        F   p(GG) Holm Friedman Holm
+Motor    Theta     9     0.81        1.000        1.000
+Motor    Alpha     9     1.43        1.000        1.000
+Motor    Beta      9     2.55        0.664        1.000
+Frontal  Theta     9     1.68        1.000        1.000
+Frontal  Alpha     9     2.86        0.635        0.580
+Frontal  Beta      9     3.05        0.635        1.000
+
+================ across scenarios, rmANOVA vs mixed model, successful vs all repetitions (Holm over 8 families each) ================
+  [movement vs grasp window, successful reps only] no outlier subjects (> 3 SD)
+  [movement vs exit window, successful reps only] no outlier subjects (> 3 SD)
+
+--- successful reps only | movement vs grasp window ---
+ROI      band   |     n       F rmANOVA p | residents   obs       F   mixed p
+Motor    Theta  |     9    1.61     1.000 |        21   107    0.48     1.000
+Motor    Alpha  |     9    1.20     1.000 |        21   107    1.27     1.000
+Motor    Beta   |     9    0.72     1.000 |        21   107    0.36     1.000
+Frontal  Theta  |     9    1.60     1.000 |        21   107    1.59     1.000
+Frontal  Alpha  |     9    1.34     1.000 |        21   107    1.06     1.000
+Frontal  Beta   |     9    0.78     1.000 |        21   107    0.85     1.000
+
+--- successful reps only | movement vs exit window ---
+ROI      band   |     n       F rmANOVA p | residents   obs       F   mixed p
+Motor    Theta  |     9    0.81     1.000 |        21   107    0.68     1.000
+Motor    Alpha  |     9    1.43     1.000 |        21   107    0.63     1.000
+Motor    Beta   |     9    2.55     0.664 |        21   107    0.96     1.000
+Frontal  Theta  |     9    1.68     1.000 |        21   107    1.25     1.000
+Frontal  Alpha  |     9    2.86     0.635 |        21   107    1.35     1.000
+Frontal  Beta   |     9    3.05     0.635 |        21   107    1.55     1.000
+  [movement vs grasp window, ALL repetitions] no outlier subjects (> 3 SD)
+  [movement vs exit window, ALL repetitions] no outlier subjects (> 3 SD)
+
+--- ALL repetitions | movement vs grasp window ---
+ROI      band   |     n       F rmANOVA p | residents   obs       F   mixed p
+Motor    Theta  |    21    0.67     1.000 |        21   126    0.71     1.000
+Motor    Alpha  |    21    1.44     1.000 |        21   126    1.51     1.000
+Motor    Beta   |    21    1.23     1.000 |        21   126    1.29     1.000
+Frontal  Theta  |    21    1.28     1.000 |        21   126    1.34     1.000
+Frontal  Alpha  |    21    0.80     1.000 |        21   126    0.84     1.000
+Frontal  Beta   |    21    0.85     1.000 |        21   126    0.89     1.000
+
+--- ALL repetitions | movement vs exit window ---
+ROI      band   |     n       F rmANOVA p | residents   obs       F   mixed p
+Motor    Theta  |    21    1.36     1.000 |        21   126    1.42     1.000
+Motor    Alpha  |    21    1.41     1.000 |        21   126    1.48     1.000
+Motor    Beta   |    21    1.28     1.000 |        21   126    1.34     1.000
+Frontal  Theta  |    21    0.53     1.000 |        21   126    0.56     1.000
+Frontal  Alpha  |    21    1.24     1.000 |        21   126    1.30     1.000
+Frontal  Beta   |    21    1.24     1.000 |        21   126    1.14     1.000
+
+Topographies: common colour scale -0.98 to 0.98 dB
+
+Figures: /home/acatalano/Desktop/Intuitive/DataStructures/Figures_IR_MovementWindow_end_4s
+ diary off;

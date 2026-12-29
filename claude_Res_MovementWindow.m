@@ -37,7 +37,7 @@ addpath '/home/acatalano/Documents/MATLAB/fieldtrip-20250106';  ft_defaults;
 addpath '/home/acatalano/Matlab/eeglab_current/eeglab2026.0.0';  eeglab nogui;
 
 %% 1. SETTINGS
-RUN_COMPUTE     = true;
+RUN_COMPUTE     = false;
 SAVE_FIGS       = true;
 ONLY_SUCCESSFUL = true;     % true: only the 3 successful repetitions of each scenario (CSV) | false: every repetition
 MOVE_LEN        = 4;        % s, length of the movement window
@@ -51,7 +51,7 @@ out_file  = [D sprintf('MovementWindow_IR_%s_%gs.mat', MOVE_ANCHOR, MOVE_LEN)];
 fig_dir   = [D sprintf('Figures_IR_MovementWindow_%s_%gs', MOVE_ANCHOR, MOVE_LEN)];
 if SAVE_FIGS && ~exist(fig_dir, 'dir'), mkdir(fig_dir); end
 MOTOR = [15 20 10 13 19 9];   FRONTAL = [4 5 6];   roiIdx = {MOTOR, FRONTAL};   roiNames = {'Motor', 'Frontal'};
-bandNames = {'Theta','Alpha', 'Beta'};   bandLim = [4 8; 8 15; 15 25];   nB = 2;   % [lo, hi); beta includes 25 Hz
+bandNames = {'Theta','Alpha', 'Beta'};   bandLim = [4 8; 8 15; 15 25];   nB = 3;   % [lo, hi); beta includes 25 Hz
 foi = 2:0.5:40;   nF = numel(foi);
 fiB = false(nB, nF);   for b = 1:nB, fiB(b, :) = foi >= bandLim(b, 1) & foi < bandLim(b, 2) + (b == nB) * 0.01; end
 NUM_SLOTS = 240;   NS = 6;   MIN_GE = 2 * EDGE + MOVE_LEN;
@@ -215,7 +215,7 @@ for k = 1:2
 end
 
 % 4.1 DIFFERENCE ACROSS THE 6 SCENARIOS (one-way repeated measures per ROI x band x comparison; residents with a missing scenario are left out)
-fprintf('\n================ across scenarios: rmANOVA (Greenhouse-Geisser) and Friedman, Holm over the 8 families ================\n');
+fprintf('\n================ across scenarios: rmANOVA (Greenhouse-Geisser) and Friedman, Holm over the 12 families (2 comparisons x 2 ROIs x 3 bands) ================\n');
 pA = nan(2, nB, 2);   pF = pA;   nA = pA;   Fst = pA;
 for k = 1:2, for b = 1:nB, for r = 1:2
     Y = squeeze(res(:, :, r, b, k));   Y = Y(all(~isnan(Y), 2), :);   nA(r, b, k) = size(Y, 1);
@@ -236,7 +236,7 @@ end
 %     scenes each resident has. Scene is categorical (6 levels); the test is the F test of the Scene term (anova(lme)).
 useAll = valid & longEnough;                      % ALL repetitions, no success criterion (still: three windows, >= 5 s)
 sel = {'successful reps only', useP; 'ALL repetitions', useAll};
-fprintf('\n================ across scenarios, rmANOVA vs mixed model, successful vs all repetitions (Holm over 8 families each) ================\n');
+fprintf('\n================ across scenarios, rmANOVA vs mixed model, successful vs all repetitions (Holm over the 12 families of each version) ================\n');
 for q = 1:2
     resQ = nan(nS, NS, 2, nB, 2);
     for k = 1:2

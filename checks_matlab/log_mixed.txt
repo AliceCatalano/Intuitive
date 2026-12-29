@@ -1,0 +1,91 @@
+claude_Mixed_Cluster
+Residents: 616 repetitions from 21 subjects
+Residents | time | betaGrasp: 614 repetitions
+Residents | path | betaGrasp: 614 repetitions
+Residents | accuracy | betaGrasp: 611 repetitions
+    random slope not fitted (Matrix is singular, close to singular or badly scaled. Results may be inaccurate. RCOND = NaN.): intercept only
+Residents | PS | betaGrasp: 611 repetitions
+Residents | time | thetaExit: 614 repetitions
+Residents | path | thetaExit: 614 repetitions
+Residents | accuracy | thetaExit: 611 repetitions
+Residents | PS | thetaExit: 611 repetitions
+  IR18 scenario 1: left out of "passed", no EEG in the first 2 repetitions
+Attempts: 404 rows, 107 scenarios passed
+Residents | passed | betaGrasp: 404 attempts, 107 passes
+Residents | passed | thetaExit: 404 attempts, 107 passes
+Experts: 165 repetitions from 10 subjects
+Experts | time | betaGrasp: 162 repetitions
+    random slope not fitted (Matrix is singular, close to singular or badly scaled. Results may be inaccurate. RCOND = NaN.): intercept only
+Experts | path | betaGrasp: 162 repetitions
+    random slope not fitted (Matrix is singular, close to singular or badly scaled. Results may be inaccurate. RCOND = NaN.): intercept only
+Experts | accuracy | betaGrasp: 165 repetitions
+Experts | PS | betaGrasp: 165 repetitions
+Experts | time | betaExit: 162 repetitions
+Experts | path | betaExit: 162 repetitions
+Experts | accuracy | betaExit: 165 repetitions
+Experts | PS | betaExit: 165 repetitions
+Residents: 20 tests in the Holm family
+Experts: 16 tests in the Holm family
+        <strong>group</strong>             <strong>model</strong>           <strong>outcome</strong>          <strong>feature</strong>          <strong>term</strong>             <strong>b</strong>             <strong>p</strong>        <strong>p_holm</strong>           <strong>random_part</strong>      
+    <strong>_____________</strong>    <strong>_______________</strong>    <strong>____________</strong>    <strong>_____________</strong>    <strong>___________</strong>    <strong>___________</strong>    <strong>_________</strong>    <strong>_______</strong>    <strong>_______________________</strong>
+
+    {'Residents'}    {'split'      }    {'time'    }    {'betaGrasp'}    {'within' }         2.6821      0.27662          1    {'intercept and slope'}
+    {'Residents'}    {'split'      }    {'time'    }    {'betaGrasp'}    {'between'}         -15.85      0.11098          1    {'intercept and slope'}
+    {'Residents'}    {'simple'     }    {'time'    }    {'betaGrasp'}    {'blend'  }         2.4353      0.18047        NaN    {'intercept'          }
+    {'Residents'}    {'split'      }    {'path'    }    {'betaGrasp'}    {'within' }       0.011121      0.25017          1    {'intercept and slope'}
+    {'Residents'}    {'split'      }    {'path'    }    {'betaGrasp'}    {'between'}        0.15781     0.087056          1    {'intercept and slope'}
+    {'Residents'}    {'simple'     }    {'path'    }    {'betaGrasp'}    {'blend'  }       0.012485      0.12754        NaN    {'intercept'          }
+    {'Residents'}    {'split'      }    {'accuracy'}    {'betaGrasp'}    {'within' }       -0.38095      0.54492          1    {'INTERCEPT ONLY'     }
+    {'Residents'}    {'split'      }    {'accuracy'}    {'betaGrasp'}    {'between'}         -9.051     0.023373    0.44409    {'INTERCEPT ONLY'     }
+    {'Residents'}    {'simple'     }    {'accuracy'}    {'betaGrasp'}    {'blend'  }         -0.591      0.34198        NaN    {'intercept'          }
+    {'Residents'}    {'split'      }    {'PS'      }    {'betaGrasp'}    {'within' }       -0.67192      0.22623          1    {'intercept and slope'}
+    {'Residents'}    {'split'      }    {'PS'      }    {'betaGrasp'}    {'between'}       -0.94975      0.59121          1    {'intercept and slope'}
+    {'Residents'}    {'simple'     }    {'PS'      }    {'betaGrasp'}    {'blend'  }       -0.85283     0.021245        NaN    {'intercept'          }
+    {'Residents'}    {'split'      }    {'time'    }    {'thetaExit'}    {'within' }        0.47722      0.79888          1    {'intercept and slope'}
+    {'Residents'}    {'split'      }    {'time'    }    {'thetaExit'}    {'between'}          4.157      0.77719          1    {'intercept and slope'}
+    {'Residents'}    {'simple'     }    {'time'    }    {'thetaExit'}    {'blend'  }        0.52854      0.75386        NaN    {'intercept'          }
+    {'Residents'}    {'split'      }    {'path'    }    {'thetaExit'}    {'within' }     -0.0078108      0.29985          1    {'intercept and slope'}
+    {'Residents'}    {'split'      }    {'path'    }    {'thetaExit'}    {'between'}       -0.21655     0.089526          1    {'intercept and slope'}
+    {'Residents'}    {'simple'     }    {'path'    }    {'thetaExit'}    {'blend'  }     -0.0083534      0.26657        NaN    {'intercept'          }
+    {'Residents'}    {'split'      }    {'accuracy'}    {'thetaExit'}    {'within' }        0.24099      0.74785          1    {'intercept and slope'}
+    {'Residents'}    {'split'      }    {'accuracy'}    {'thetaExit'}    {'between'}         2.8086      0.63936          1    {'intercept and slope'}
+    {'Residents'}    {'simple'     }    {'accuracy'}    {'thetaExit'}    {'blend'  }        0.11144      0.84734        NaN    {'intercept'          }
+    {'Residents'}    {'split'      }    {'PS'      }    {'thetaExit'}    {'within' }      -0.025828      0.95681          1    {'intercept and slope'}
+    {'Residents'}    {'split'      }    {'PS'      }    {'thetaExit'}    {'between'}       -0.54241       0.8338          1    {'intercept and slope'}
+    {'Residents'}    {'simple'     }    {'PS'      }    {'thetaExit'}    {'blend'  }       -0.15597        0.653        NaN    {'intercept'          }
+    {'Residents'}    {'passed'     }    {'passed'  }    {'betaGrasp'}    {'within' }       -0.10325       0.6598          1    {'intercept'          }
+    {'Residents'}    {'passed'     }    {'passed'  }    {'betaGrasp'}    {'between'}        -1.1104     0.020185    0.40371    {'intercept'          }
+    {'Residents'}    {'passed + PS'}    {'passed'  }    {'betaGrasp'}    {'within' }        0.37457      0.15926        NaN    {'intercept'          }
+    {'Residents'}    {'passed + PS'}    {'passed'  }    {'betaGrasp'}    {'between'}        -0.8607     0.088566        NaN    {'intercept'          }
+    {'Residents'}    {'passed'     }    {'passed'  }    {'thetaExit'}    {'within' }        0.26819      0.29517          1    {'intercept'          }
+    {'Residents'}    {'passed'     }    {'passed'  }    {'thetaExit'}    {'between'}        0.38863      0.36969          1    {'intercept'          }
+    {'Residents'}    {'passed + PS'}    {'passed'  }    {'thetaExit'}    {'within' }        0.36329      0.18356        NaN    {'intercept'          }
+    {'Residents'}    {'passed + PS'}    {'passed'  }    {'thetaExit'}    {'between'}        0.14775      0.70263        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'time'    }    {'betaGrasp'}    {'within' }          4.265      0.18416          1    {'INTERCEPT ONLY'     }
+    {'Experts'  }    {'split'      }    {'time'    }    {'betaGrasp'}    {'between'}         19.167      0.58713          1    {'INTERCEPT ONLY'     }
+    {'Experts'  }    {'simple'     }    {'time'    }    {'betaGrasp'}    {'blend'  }         4.4084      0.16779        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'path'    }    {'betaGrasp'}    {'within' }      0.0011834      0.93585          1    {'INTERCEPT ONLY'     }
+    {'Experts'  }    {'split'      }    {'path'    }    {'betaGrasp'}    {'between'}       0.065062       0.7166          1    {'INTERCEPT ONLY'     }
+    {'Experts'  }    {'simple'     }    {'path'    }    {'betaGrasp'}    {'blend'  }       0.001751      0.90475        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'accuracy'}    {'betaGrasp'}    {'within' }        -1.1784      0.56791          1    {'intercept and slope'}
+    {'Experts'  }    {'split'      }    {'accuracy'}    {'betaGrasp'}    {'between'}         -5.015      0.49781          1    {'intercept and slope'}
+    {'Experts'  }    {'simple'     }    {'accuracy'}    {'betaGrasp'}    {'blend'  }        -1.1043      0.26751        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'PS'      }    {'betaGrasp'}    {'within' }       -0.54608      0.55028          1    {'intercept and slope'}
+    {'Experts'  }    {'split'      }    {'PS'      }    {'betaGrasp'}    {'between'}        -6.1966       0.2379          1    {'intercept and slope'}
+    {'Experts'  }    {'simple'     }    {'PS'      }    {'betaGrasp'}    {'blend'  }       -0.43465      0.47417        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'time'    }    {'betaExit' }    {'within' }       -0.77127      0.83131          1    {'intercept and slope'}
+    {'Experts'  }    {'split'      }    {'time'    }    {'betaExit' }    {'between'}         88.222     0.088354          1    {'intercept and slope'}
+    {'Experts'  }    {'simple'     }    {'time'    }    {'betaExit' }    {'blend'  }       -0.70342      0.83876        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'path'    }    {'betaExit' }    {'within' }    -0.00041945       0.9799          1    {'intercept and slope'}
+    {'Experts'  }    {'split'      }    {'path'    }    {'betaExit' }    {'between'}        0.61849     0.025805    0.38707    {'intercept and slope'}
+    {'Experts'  }    {'simple'     }    {'path'    }    {'betaExit' }    {'blend'  }      0.0011581      0.94117        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'accuracy'}    {'betaExit' }    {'within' }        -0.6554      0.53588          1    {'intercept and slope'}
+    {'Experts'  }    {'split'      }    {'accuracy'}    {'betaExit' }    {'between'}        -20.957     0.058474    0.81863    {'intercept and slope'}
+    {'Experts'  }    {'simple'     }    {'accuracy'}    {'betaExit' }    {'blend'  }       -0.84684       0.4149        NaN    {'intercept'          }
+    {'Experts'  }    {'split'      }    {'PS'      }    {'betaExit' }    {'within' }       -0.87485      0.25702          1    {'intercept and slope'}
+    {'Experts'  }    {'split'      }    {'PS'      }    {'betaExit' }    {'between'}        -25.147    0.0071696    0.11471    {'intercept and slope'}
+    {'Experts'  }    {'simple'     }    {'PS'      }    {'betaExit' }    {'blend'  }       -0.98166      0.11933        NaN    {'intercept'          }
+
+    random slope not fitted (Matrix is singular, close to singular or badly scaled. Results may be inaccurate. RCOND = NaN.): intercept only
+    random slope not fitted (Matrix is singular, close to singular or badly scaled. Results may be inaccurate. RCOND = NaN.): intercept only
+Saved tableL_mixed.csv and the figures L_*.png

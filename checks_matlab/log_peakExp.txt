@@ -1,0 +1,122 @@
+[Warning: colordef will be removed in a future release.] 
+eeglab: options file is ~/eeg_options.m
+Retrieving plugin versions from server...
+Retrieving download statistics...
+EEGLAB: adding "EEG-BIDS" v? (see >> help eegplugin_eegbids) - new version 10.5 available
+EEGLAB: adding "ICLabel" v? (see >> help eegplugin_iclabel) - new version 1.7 available (critical bug fix)
+EEGLAB: adding "bva-io" v1.75 (see >> help eegplugin_bva_io)
+EEGLAB: adding "clean_rawdata" v? (see >> help eegplugin_clean_rawdata) - new version 2.12 available
+EEGLAB: adding "dipfit" v? (see >> help eegplugin_dipfit) - new version 5.6 available
+EEGLAB: adding "firfilt" v? (see >> help eegplugin_firfilt) - new version 2.8 available
+
+################ Task 1 ################
+Loaded the saved spectra /home/acatalano/Desktop/Intuitive/DataStructures/Exp_T1_AlphaPeak_wholeRep.mat
+  FOOOF done: IE01
+  FOOOF done: IE02
+  FOOOF done: IE03
+  FOOOF done: IE04
+  FOOOF done: IE05
+  FOOOF done: IE07
+  FOOOF done: IE08
+  FOOOF done: IE09
+  FOOOF done: IE10
+  FOOOF done: IE11
+
+Task 1: Alpha PEAK OF EACH EXPERT, WHOLE TASK (FOOOF, range 8-15 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+expert                MotorLeft               MotorRight              Motor (L+R)
+IE01         10.53 (h0.31 w3.6)       10.12 (h0.26 w3.4)       10.62 (h0.29 w3.9)
+IE02         8.90 (h0.32 w1.0)*        9.01 (h0.36 w1.0)       8.97 (h0.34 w1.0)*
+IE03         10.50 (h0.26 w2.9)        9.39 (h0.19 w1.0)       10.67 (h0.24 w2.9)
+IE04        12.57 (h0.07 w2.6)~                      NaN                      NaN
+IE05          9.81 (h0.14 w2.1)       10.11 (h0.15 w1.9)        9.89 (h0.14 w1.8)
+IE07                        NaN                      NaN                      NaN
+IE08                        NaN                      NaN                      NaN
+IE09          9.23 (h0.84 w1.4)        9.29 (h0.98 w1.4)        9.27 (h0.91 w1.4)
+IE10         8.60 (h0.45 w1.0)*       8.63 (h0.29 w1.0)*       8.61 (h0.39 w1.0)*
+IE11         11.03 (h0.23 w2.6)       10.80 (h0.26 w1.0)       10.76 (h0.22 w2.9)
+all    mean of the peaks found: 10.15 / 9.62 / 9.83 Hz;  peaks found: 8 / 7 / 7;  SOLID peaks (not edge, not weak): 5 / 6 / 5 of 10 experts
+       mean of the SOLID peaks only: 10.22 / 9.79 / 10.24 Hz
+experts with a peak in each scenario:
+Scenario             1   2   3   4   5   6
+Alpha MotorLeft      7   9   7   6   9   7
+Alpha MotorRight     6   7   8   6   8   7
+Alpha Motor (L+R)    7   8   8   7   9   7
+
+Task 1: Beta PEAK OF EACH EXPERT, WHOLE TASK (FOOOF, range 15-25 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+expert                MotorLeft               MotorRight              Motor (L+R)
+IE01         18.27 (h0.14 w9.4)       18.41 (h0.11 w1.0)       18.13 (h0.13 w9.6)
+IE02        15.20 (h0.14 w5.5)*      15.50 (h0.13 w7.8)*      15.59 (h0.13 w7.9)*
+IE03        15.58 (h0.33 w6.4)*      15.09 (h0.25 w7.3)*      15.79 (h0.28 w6.6)*
+IE04       15.11 (h0.09 w1.1)*~      23.79 (h0.07 w1.0)~    24.50 (h0.06 w12.0)*~
+IE05        21.77 (h0.10 w3.7)~      22.41 (h0.10 w5.2)~      22.59 (h0.10 w5.2)~
+IE07         16.72 (h0.21 w5.7)       16.73 (h0.21 w5.7)       16.09 (h0.20 w4.7)
+IE08                        NaN      19.12 (h0.06 w3.0)~                      NaN
+IE09                        NaN       18.40 (h0.18 w1.6)       18.41 (h0.13 w1.8)
+IE10         16.51 (h0.11 w5.7)      18.97 (h0.07 w1.0)~      17.99 (h0.08 w3.9)~
+IE11         23.08 (h0.11 w1.7)                      NaN      24.00 (h0.04 w5.9)~
+all    mean of the peaks found: 17.78 / 18.71 / 19.23 Hz;  peaks found: 8 / 9 / 9;  SOLID peaks (not edge, not weak): 4 / 3 / 3 of 10 experts
+       mean of the SOLID peaks only: 18.65 / 17.85 / 17.54 Hz
+experts with a peak in each scenario:
+Scenario             1   2   3   4   5   6
+Beta MotorLeft       8   8  10   7   9   8
+Beta MotorRight      7   8   9   8   8   9
+Beta Motor (L+R)     9   8   9   7   6   8
+
+################ Task 2 ################
+Loaded the saved spectra /home/acatalano/Desktop/Intuitive/DataStructures/Exp_T2_AlphaPeak_wholeRep.mat
+  FOOOF done: IE01
+  FOOOF done: IE02
+  FOOOF done: IE03
+  FOOOF done: IE04
+  FOOOF done: IE05
+  FOOOF done: IE07
+  FOOOF done: IE08
+  FOOOF done: IE09
+  FOOOF done: IE10
+  FOOOF done: IE11
+
+Task 2: Alpha PEAK OF EACH EXPERT, WHOLE TASK (FOOOF, range 8-15 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+expert                MotorLeft               MotorRight              Motor (L+R)
+IE01         10.40 (h0.37 w3.0)       10.17 (h0.36 w2.9)       10.27 (h0.36 w2.9)
+IE02         8.89 (h0.38 w1.0)*       8.89 (h0.37 w1.0)*       8.89 (h0.37 w1.0)*
+IE03         11.16 (h0.24 w3.6)                      NaN                      NaN
+IE04        12.28 (h0.06 w2.0)~                      NaN      12.27 (h0.04 w1.8)~
+IE05         9.06 (h0.08 w1.9)~                      NaN                      NaN
+IE07                        NaN                      NaN                      NaN
+IE08                        NaN                      NaN                      NaN
+IE09          9.26 (h1.00 w1.4)        9.20 (h0.97 w1.4)        9.23 (h0.99 w1.4)
+IE10         8.66 (h0.55 w1.0)*       8.66 (h0.37 w1.0)*       8.66 (h0.48 w1.0)*
+IE11         10.78 (h0.37 w3.7)       10.47 (h0.19 w3.8)       10.77 (h0.27 w1.9)
+all    mean of the peaks found: 10.06 / 9.48 / 10.02 Hz;  peaks found: 8 / 5 / 6;  SOLID peaks (not edge, not weak): 4 / 3 / 3 of 10 experts
+       mean of the SOLID peaks only: 10.40 / 9.95 / 10.09 Hz
+experts with a peak in each repetition:
+Repetition           1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+Alpha MotorLeft      8   9   9   7   8   9   7   7   9   7   8   9   6   7   7   8   7   9   6   6
+Alpha MotorRight     9   9   7   5   9   9   6   7   7   7   8   9   7   7   7   7   7   8   7   7
+Alpha Motor (L+R)    9   9   8   5   8   9   6   7   7   7   7   8   7   5   5   8   6   8   7   7
+
+Task 2: Beta PEAK OF EACH EXPERT, WHOLE TASK (FOOOF, range 15-25 Hz; NaN = no peak found)
+each cell: centre Hz (h = height in log10 above the 1/f, w = width in Hz); * = within 1 Hz of the band edge, ~ = height < 0.10
+expert                MotorLeft               MotorRight              Motor (L+R)
+IE01         20.67 (h0.15 w7.4)       20.46 (h0.14 w7.6)       20.59 (h0.14 w7.4)
+IE02        19.79 (h0.08 w5.7)~       19.74 (h0.13 w4.7)       19.92 (h0.11 w5.5)
+IE03        19.09 (h0.21 w11.8)      17.20 (h0.28 w12.0)      17.20 (h0.26 w12.0)
+IE04        22.48 (h0.07 w6.0)~                      NaN                      NaN
+IE05                        NaN       20.45 (h0.13 w3.9)       20.81 (h0.12 w4.0)
+IE07         17.66 (h0.18 w6.9)      15.29 (h0.20 w4.8)*      15.53 (h0.19 w4.6)*
+IE08         21.82 (h0.14 w1.4)      21.50 (h0.06 w1.8)~      16.94 (h0.09 w3.3)~
+IE09         18.47 (h0.17 w1.4)       18.38 (h0.15 w1.8)       18.43 (h0.16 w1.5)
+IE10        15.69 (h0.13 w5.5)*      15.35 (h0.10 w5.2)*      15.49 (h0.12 w5.3)*
+IE11        17.73 (h0.08 w5.1)~                      NaN      16.46 (h0.05 w2.7)~
+all    mean of the peaks found: 19.27 / 18.55 / 17.93 Hz;  peaks found: 9 / 8 / 9;  SOLID peaks (not edge, not weak): 5 / 5 / 5 of 10 experts
+       mean of the SOLID peaks only: 19.54 / 19.25 / 19.39 Hz
+experts with a peak in each repetition:
+Repetition           1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+Beta MotorLeft       9   7   8   8   9   9   6   9   9   8   9   9   8   9   9   8   9  10   8   9
+Beta MotorRight      9   6   8   9  10   8   7   8   5   6   9   8   6   8   8   8   8   9   9   8
+Beta Motor (L+R)     8   5   9   9   8   8   6   8   8   8   9   9   8   8   9   8   8  10   9   9
+[Warning: Exported image displays axes toolbar. To remove
+axes toolbar from image, export again.] 
